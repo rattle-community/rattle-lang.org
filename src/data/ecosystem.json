@@ -144,6 +144,15 @@
     "description": "Stanford PhD research project cited by Sujay Jayakar as a major design influence on Rattle’s architecture."
   },
   {
+    "title": "danieljohnmorris/rattle-async",
+    "url": "https://github.com/danieljohnmorris/rattle-async",
+    "category": "tools",
+    "author": "Daniel Morris (@danieljohnmorris)",
+    "date": "2026-12-20",
+    "tag": "Async Runtime",
+    "description": "Pure-Rattle, zero-C, 6-mode async runtime & shared core (CurrentThread, LocalSet, MultiThread LIFO+half-steal, ThreadPerCore SO_REUSEPORT, native Linux io_uring, SimCluster fault simulator) with built-in RuntimeMetrics/TaskDump, 6 zero-axiom AnTT kernels (18/18 verdicts, 18 rejected mutations), and 12/12 server-verified v0.4.0 seeds on maraca.dev."
+  },
+  {
     "title": "Inside anthropics/rattle: 75% proofs, witness tables & gatekeepers",
     "url": "https://x.com/harsh_ps2003/status/2134380303196037177",
     "category": "audits",
