@@ -54,6 +54,24 @@
     "description": "Prior research post documenting large-scale LLM-driven formal verification experiments, providing context for Rattle’s AI-first verification thesis."
   },
   {
+    "title": "danieljohnmorris/rattle-async",
+    "url": "https://github.com/danieljohnmorris/rattle-async",
+    "category": "tools",
+    "author": "Daniel Morris (@danieljohnmorris)",
+    "date": "2026-12-20",
+    "tag": "Async Runtime",
+    "description": "Pure-Rattle, zero-C 6-mode async runtime (inline reactor, lock-free Vyukov deque, io_uring, ThreadPerCore, and SimCluster fault simulator) with AnTT-checked kernels and docs at danieljohnmorris.github.io/rattle-async. Author reports up to 13.1M ops/s on LocalIoUring (preliminary, unverified benchmarks; not audited)."
+  },
+  {
+    "title": "danieljohnmorris/rattle-tls",
+    "url": "https://github.com/danieljohnmorris/rattle-tls",
+    "category": "tools",
+    "author": "Daniel Morris (@danieljohnmorris)",
+    "date": "2026-12-20",
+    "tag": "TLS 1.3",
+    "description": "Pure-Rattle, zero-C TLS 1.3 (RFC 8446) implementation built on rattle-async with AnTT-checked handshake FSM and AEAD nonce-reuse guards, plus author-tested OpenSSL 4.1.0 interop. Experimental crypto; not independently audited."
+  },
+  {
     "title": "BastianMIllan/rattlesnake",
     "url": "https://github.com/BastianMIllan/rattlesnake",
     "category": "tools",
@@ -142,42 +160,6 @@
     "date": "Prior Work",
     "tag": "Research",
     "description": "Stanford PhD research project cited by Sujay Jayakar as a major design influence on Rattle’s architecture."
-  },
-  {
-    "title": "danieljohnmorris/rattle-async",
-    "url": "https://github.com/danieljohnmorris/rattle-async",
-    "category": "tools",
-    "author": "Daniel Morris (@danieljohnmorris)",
-    "date": "2026-12-20",
-    "tag": "Async Runtime",
-    "description": "Pure-Rattle, zero-C, 6-mode async runtime v0.5.0 (inline same-thread reactor parking, lock-free Vyukov deque, lock-free ring-per-thread LocalIoUring at 13.11M ops/s, ThreadPerCore SO_REUSEPORT, SimCluster fault simulator) with 6 zero-axiom AnTT kernels (18/18 verdicts, 54/54 rejected mutations) and live docs at danieljohnmorris.github.io/rattle-async."
-  },
-  {
-    "title": "danieljohnmorris/rattle-cli",
-    "url": "https://github.com/danieljohnmorris/rattle-cli",
-    "category": "tools",
-    "author": "Daniel Morris (@danieljohnmorris)",
-    "date": "2026-12-20",
-    "tag": "CLI Parser",
-    "description": "Zero-dependency, AnTT-proved declarative CLI & subcommand parser (clap for Rattle) proving termination, flag uniqueness, required-arg population, -- escape handling, and --help coverage (0 axioms, 15/15 rejected mutations across 3 targets)."
-  },
-  {
-    "title": "danieljohnmorris/rattle-tls",
-    "url": "https://github.com/danieljohnmorris/rattle-tls",
-    "category": "tools",
-    "author": "Daniel Morris (@danieljohnmorris)",
-    "date": "2026-12-20",
-    "tag": "TLS 1.3",
-    "description": "Pure-Rattle, zero-C, zero-unsafe TLS 1.3 (RFC 8446) built on rattle-async with AnTT-proved handshake FSM & 64-bit AEAD nonce-reuse guard (0 axioms, 18/18 rejected mutations), NIST/RFC crypto KATs, SimCluster MitM chaos, and live bidirectional OpenSSL 4.1.0 wire interop."
-  },
-  {
-    "title": "danieljohnmorris/rattle-h2",
-    "url": "https://github.com/danieljohnmorris/rattle-h2",
-    "category": "tools",
-    "author": "Daniel Morris (@danieljohnmorris)",
-    "date": "2026-12-20",
-    "tag": "HTTP/2 & WebSocket",
-    "description": "Pure-Rattle, zero-C, zero-unsafe multiplexed HTTP/2 (RFC 9113), HPACK (RFC 7541 canonical Huffman), and WebSocket (RFC 6455) over rattle-async & rattle-tls with AnTT-proved stream FSM, flow-control windows, and CVE-2023-44487 Rapid-Reset cap (0 axioms, 18/18 rejected mutations) plus live curl --http2 interop."
   },
   {
     "title": "Inside anthropics/rattle: 75% proofs, witness tables & gatekeepers",
