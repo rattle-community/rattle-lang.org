@@ -54,6 +54,16 @@
     "description": "Prior research post documenting large-scale LLM-driven formal verification experiments, providing context for Rattle’s AI-first verification thesis."
   },
   {
+    "title": "reachjalil/lemmadb",
+    "url": "https://github.com/reachjalil/lemmadb",
+    "category": "tools",
+    "author": "Jalil (@reachjalil)",
+    "date": "2026-12-22",
+    "tag": "Database",
+    "status": "has-proofs",
+    "description": "Research preview of a small PostgreSQL-compatible database (transactions, snapshots, locks, indexes, log, crash recovery). On Dec 22, the Rattle compiler accepted all eight parts of its 3,086-line Rattle core against their contracts; SQL, file I/O, and networking are tested, not proved."
+  },
+  {
     "title": "0xR3da/rattle-graph",
     "url": "https://github.com/0xR3da/rattle-graph",
     "category": "tools",
@@ -292,16 +302,6 @@
     "tag": "SQLite Reader",
     "status": "has-proofs",
     "description": "Reads closed SQLite snapshots and runs a subset of SELECT in Rattle. The varint proof covers the decoded value and where the next field starts. Query results are compared with SQLite; this is not a proof of SQL compatibility."
-  },
-  {
-    "title": "reachjalil/lemmadb",
-    "url": "https://github.com/reachjalil/lemmadb",
-    "category": "tools",
-    "author": "LemmaDB",
-    "date": "2026-12-22",
-    "tag": "Database",
-    "status": "has-proofs",
-    "description": "Research preview of a small PostgreSQL-compatible database. AnTT checks theorems about the design of its engine (recovery, snapshots, indexes). The Rattle compiler has not accepted the engine's code, which runs as generated Rust and is tested, not proved."
   },
   {
     "title": "apenugon/maraca",
