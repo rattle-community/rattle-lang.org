@@ -876,5 +876,15 @@
     "date": "2026-12-18",
     "tag": "X Thread",
     "description": "Viral breakdown highlighting the 100 ms incremental loop, verified zlib, Mathlib in AnTT, ray tracer, and x86 model running Doom/GCC/Python (480.8K+ views)."
+  },
+  {
+    "title": "benelog/keratine",
+    "url": "https://github.com/benelog/keratine",
+    "category": "tools",
+    "author": "Sanghyuk Jung (@benelog)",
+    "date": "2026-12-19",
+    "tag": "Web Framework",
+    "status": "has-proofs",
+    "description": "Web framework with an HTTP/1.1 and HTTP/2 server, TLS 1.3, an HTTP client, OpenTelemetry tracing, and one database layer over SQLite, MySQL, PostgreSQL and libSQL. Every crate is proved memory safe, down to the x86-64 executable for a program that links no C; one that links SQLite is proved down to MIR and assumes its C functions are safe. The HTTP, HTTP/2, HPACK, JSON, multipart and MySQL packet readers also have functional contracts. Experimental; not independently audited."
   }
 ]
