@@ -885,6 +885,6 @@
     "date": "2026-12-19",
     "tag": "Web Framework",
     "status": "has-proofs",
-    "description": "Web framework with an HTTP/1.1 and HTTP/2 server, TLS 1.3, an HTTP client, OpenTelemetry tracing, and one database layer over SQLite, MySQL, PostgreSQL and libSQL. Every crate is proved memory safe, down to the x86-64 executable for a program that links no C; one that links SQLite is proved down to MIR and assumes its C functions are safe. The HTTP, HTTP/2, HPACK, JSON, multipart and MySQL packet readers also have functional contracts. Experimental; not independently audited."
+    "description": "Web framework with HTTP/1.1 & HTTP/2, TLS 1.3, HTTP client, OpenTelemetry, and SQLite/MySQL/PostgreSQL/libSQL drivers. Every crate is proved memory safe (to x86-64 without C; MIR-only assuming C FFI safety for SQLite), with functional contracts on HTTP/H2/HPACK/JSON/multipart/MySQL readers. Experimental; unaudited."
   }
 ]
