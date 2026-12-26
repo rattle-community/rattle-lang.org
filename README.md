@@ -60,6 +60,8 @@ Example `src/data/ecosystem.json` entry:
 
 ## License & upstream notices
 
+This repository is licensed under the [Apache License 2.0](LICENSE).
+
 Referenced Rattle code snippets and documentation summaries derive from [`anthropics/rattle`](https://github.com/anthropics/rattle) (*Copyright 2026 Anthropic PBC*, [Apache License 2.0](https://github.com/anthropics/rattle/blob/main/LICENSE)). Per Apache 2.0 Section 6, no trademark rights are granted.
 
 Upstream `NOTICE` credits third-party components including **Intel XED**, **Lean 4**, **Cephes**, **Linux**, **SplitMix64**, and **`lean-zip`**.

@@ -2,6 +2,7 @@
   "name": "rattle-lang-org",
   "type": "module",
   "version": "0.1.0",
+  "license": "Apache-2.0",
   "private": true,
   "description": "Independent community field guide and ecosystem hub for the Rattle programming language research preview.",
   "scripts": {
