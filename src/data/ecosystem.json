@@ -640,7 +640,7 @@
     "date": "2026-12-18",
     "tag": "Directory",
     "status": "tooling",
-    "description": "Unofficial ledger of programs and proofs built with Rattle: one datasheet per project quoting its contract from source, how far its proof reaches (contract, MIR, x86 bytes, x86 model), and its numbers with their sources."
+    "description": "Unofficial ledger of programs and proofs built with Rattle: one datasheet per project, saying how far its proof reaches (contract, MIR, x86 bytes, x86 model) or that this is not checked, and listing its numbers with their sources. About half quote a contract from the project's source."
   },
   {
     "title": "TraceMachina/rules_rattle",
