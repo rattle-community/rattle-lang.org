@@ -110,6 +110,14 @@ const jsonLd = [
       },
       {
         '@type': 'Question',
+        name: 'How does Rattle compare to Blood?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Both launched in December 2026 as AI-era systems languages with fast incremental checks, but their verification models are fundamentally different. Blood (anomalyco/blood, by Anomaly) targets practical ergonomics — compile-time ownership without lifetime parameters, typed effects (needs/provide) for deterministic testing, native property-based testing, runtime requires/ensures contracts, and finite-state model checking via pkg/verify across native and WebAssembly targets (early pre-alpha, unverified codegen). Rattle targets deductive, machine-checked formal proofs via AnTT all the way down to x86-64 ELF machine code, trading away multi-platform ergonomics and carrying heavy proof overhead.',
+        },
+      },
+      {
+        '@type': 'Question',
         name: 'Is there an official Rattle X account or crypto token?',
         acceptedAnswer: {
           '@type': 'Answer',
@@ -458,6 +466,13 @@ const jsonLd = [
               <td>Parallel CPU/GPU research · Active development</td>
             </tr>
             <tr>
+              <td class="mono-key">Blood</td>
+              <td>Fast, ergonomic systems code with built-in testing &amp; model checking</td>
+              <td>Ownership (no lifetimes; known gaps), finite-state models, runtime contracts (codegen unverified)</td>
+              <td><code>pkg/verify</code> finite-state model checker + property tests + typed effects (no proof assistant)</td>
+              <td>macOS, Linux, Wasm, exp. Windows · Early pre-alpha</td>
+            </tr>
+            <tr>
               <td class="mono-key">CompCert / CakeML</td>
               <td>End-to-end verified compilation</td>
               <td>C / ML source → assembly (CakeML bootstraps cleanly)</td>
@@ -629,6 +644,21 @@ const jsonLd = [
             <a href="https://x.com/sujayakar314/status/2135557309548150911" target="_blank" rel="noopener noreferrer">Sujay Jayakar confirmed on Dec 22, 2026</a>
             that his team at Anthropic works on Rattle <strong>full-time</strong>, is “really
             serious about it,” and will share more about their 2027 plans in the new year.
+          </p>
+        </div>
+        <div class="rule-cell">
+          <h3>How does Rattle compare to Blood?</h3>
+          <p style="margin:0;">
+            Both debuted in December 2026 as AI-era systems languages with fast incremental checks,
+            but “built-in verification” means very different things in each.
+            <a href="https://github.com/anomalyco/blood" target="_blank" rel="noopener noreferrer"><strong>Blood</strong></a>
+            (by Anomaly, early pre-alpha) focuses on practical ergonomics and testing: compile-time
+            ownership without lifetime parameters, typed effects (<code>needs</code>/<code>provide</code>)
+            for deterministic simulation, property-based testing, runtime <code>requires</code>/<code>ensures</code>
+            contracts, and finite-state model checking via <code>pkg/verify</code> across native and
+            WebAssembly targets — with an unverified backend. <strong>Rattle</strong> uses AnTT for
+            deductive, machine-checked formal proofs down to x86-64 ELF bytes, trading away
+            multi-platform ergonomics and taking on heavy proof overhead.
           </p>
         </div>
         <div class="rule-cell">
