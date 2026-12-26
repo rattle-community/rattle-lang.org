@@ -364,6 +364,16 @@
     "description": "Tensors with broadcasting, matrix products, reductions, gradients, dense layers, convolutions, pooling, losses and optimizers. Every public function has an AnTT contract, down to the rounded 64-bit steps. That gradients are the true derivatives is tested, not proved."
   },
   {
+    "title": "alexvresearch/rattle-linear-algebra",
+    "url": "https://github.com/alexvresearch/rattle-linear-algebra",
+    "category": "tools",
+    "author": "Alex (@alexvresearch)",
+    "date": "2026-12-25",
+    "tag": "Library",
+    "status": "has-proofs",
+    "description": "Dense linear algebra: solving square systems, inverses, determinants, Cholesky factors, least squares, eigenvalues and singular values. Every public function has an AnTT contract, down to the rounded 64-bit steps. How close results are to the exact answer is tested, not proved."
+  },
+  {
     "title": "RitOnchain/opentick",
     "url": "https://github.com/RitOnchain/opentick",
     "category": "tools",
