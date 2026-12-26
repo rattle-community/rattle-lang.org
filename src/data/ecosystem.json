@@ -54,6 +54,16 @@
     "description": "Prior research post documenting large-scale LLM-driven formal verification experiments, providing context for Rattle’s AI-first verification thesis."
   },
   {
+    "title": "rattle.show (Unofficial Showcase)",
+    "url": "https://rattle.show",
+    "category": "tools",
+    "author": "Raijuna (@Vhailors)",
+    "date": "2026-12-26",
+    "tag": "Showcase",
+    "status": "tooling",
+    "description": "Unofficial exhibition of about a dozen Rattle programs and proofs (sister site to madewithrattle.com), presenting one work per screen with pages detailing what is proved, what is not, and how to run it, linked to each project's own documents."
+  },
+  {
     "title": "alt-research/evm-rattle",
     "url": "https://github.com/alt-research/evm-rattle",
     "category": "tools",
