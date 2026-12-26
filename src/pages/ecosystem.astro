@@ -61,6 +61,11 @@ const timeline = [
     title: '33.1K+ stars, proved 153-opcode EVM, Base node with JIT, rattlesnake Fang & LLM hillclimbing',
     detail: 'anthropics/rattle crossed 33,100 stars and 2,780 forks. Highlights: alt-research/evm-rattle (zero-dep, 0-axiom EVM proving all 153 opcodes and whole-block validation for Osaka/Amsterdam, passing 80,727/80,727 official tests), BrianBland/sidewinder (zero-dep Base node & x86-64 JIT following >2.4M mainnet blocks with 79/87 crates proved), BastianMIllan/rattlesnake’s Christmas Fang release (proved per-instruction JIT checker, 2.2×–4.4× 128-block replay vs. Agave 4.5.1), Krshs90/rattle-guard v0.5.0 (29 rules + browser Contract Lab), David Fowler’s HTTP/1.1 multi-language spec-completeness experiment, and @sujayakar314 highlighting spec-locked autonomous LLM performance hillclimbing.',
   },
+  {
+    date: '2026-12-26',
+    title: '33.4K+ stars, davidfowl/wirelab open-sourced, proved FIPS 204 post-quantum signatures (ML-DSA-44/65/87) & rattlecraft',
+    detail: 'anthropics/rattle passed 33,470 stars and 2,840 forks. Highlights: David Fowler open-sourcing davidfowl/wirelab (HTTP/1.1 servers/clients in C#, Blood & Rattle sharing one spec, 585 replay cases, and a 24-CVE ledger with 11 Rattle proofs, 22 Lean properties, 7 TLA+ models, and 0 end-to-end proofs), mikekelly/rattle-mldsa (proved FIPS 204 ML-DSA-65/87 keygen, signing & verification with OpenSSL 3.5 interop), BastianMIllan/rattlesnake adding a 0-axiom ML-DSA-44 verifier (0 diffs across 13.6M–30.2M random cases vs. 5 libraries) and earning a star/shout-out from @sujayakar314, codejunkie99/rattlecraft (layered photo editor with 244 AnTT formula theorems), rattle.show, and @sujayakar314 citing Iris time credits and verified asm fn inline assembly.',
+  },
 ];
 
 function tagCls(cat: string): string {

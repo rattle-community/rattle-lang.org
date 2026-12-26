@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Term from '../components/Term.astro';
 import repoStatus from '../data/repo-status.json';
 
-const updatedDate = '2026-12-25';
+const updatedDate = '2026-12-26';
 
 const sections = [
   {
@@ -337,9 +337,49 @@ const jsonLd = [
     <div class="container">
       <div class="man-line">
         <h2 class="man-heading">LATEST FROM THE ECOSYSTEM</h2>
-        <span><time datetime={updatedDate}>DEC 25, 2026</time> · <a href="/ecosystem/">VIEW FULL INDEX →</a></span>
+        <span><time datetime={updatedDate}>DEC 26, 2026</time> · <a href="/ecosystem/">VIEW FULL INDEX →</a></span>
       </div>
       <div class="rule-grid rule-grid-3">
+        <a href="/ecosystem/?category=audits#davidfowl-wirelab-http-1-1-in-c-blood-rattle-lean-tla" class="rule-cell rule-cell-link">
+          <span class="tag tag-err">[SPEC COMPLETENESS]</span>
+          <h3 style="margin-top:0.45rem;">davidfowl/wirelab</h3>
+          <p style="font-size:0.9rem; margin:0;">
+            Open-sourced HTTP/1.1 servers &amp; clients in C#, Blood &amp; Rattle (585 replay
+            cases, 24 CVEs tracked: 22 Lean, 11 Rattle proofs, 7 TLA+, 0 end-to-end) plus the
+            <code>103 Early Hints</code> spec-gap counterexample.
+          </p>
+          <span class="cell-meta">IN /ECOSYSTEM →</span>
+        </a>
+        <a href="/ecosystem/?category=tools#bastianmillan-rattlesnake" class="rule-cell rule-cell-link">
+          <span class="tag tag-ok">[VERIFIED VM · PQ]</span>
+          <h3 style="margin-top:0.45rem;">BastianMIllan/rattlesnake</h3>
+          <p style="font-size:0.9rem; margin:0;">
+            Solana sBPF Fang JIT + 0-axiom FIPS 204 ML-DSA-44 post-quantum verifier (0 diffs across
+            13.6M–30.2M cases vs. 5 libraries); starred &amp; praised by co-creator Sujay Jayakar on
+            Dec 26.
+          </p>
+          <span class="cell-meta">IN /ECOSYSTEM →</span>
+        </a>
+        <a href="/ecosystem/?category=tools#mikekelly-rattle-mldsa" class="rule-cell rule-cell-link">
+          <span class="tag tag-ok">[POST-QUANTUM CRYPTO]</span>
+          <h3 style="margin-top:0.45rem;">mikekelly/rattle-mldsa</h3>
+          <p style="font-size:0.9rem; margin:0;">
+            FIPS 204 ML-DSA-65 &amp; ML-DSA-87 in Rattle (ported from <code>libcrux</code>):
+            <code>#[total]</code> safety, keygen &amp; verify proved against an AnTT twin, 129
+            <code>refl</code> KATs, and OpenSSL 3.5 interop.
+          </p>
+          <span class="cell-meta">IN /ECOSYSTEM →</span>
+        </a>
+        <a href="/ecosystem/?category=tools#codejunkie99-rattlecraft" class="rule-cell rule-cell-link">
+          <span class="tag tag-ok">[PHOTO EDITOR]</span>
+          <h3 style="margin-top:0.45rem;">codejunkie99/rattlecraft</h3>
+          <p style="font-size:0.9rem; margin:0;">
+            Viral layered photo editor (284+ stars, 54 tools, Rune GPU UI, CLI &amp; MCP server)
+            with a Rust engine and 244 AnTT theorems covering engine/format formulas (formulas
+            proved, not full program).
+          </p>
+          <span class="cell-meta">IN /ECOSYSTEM →</span>
+        </a>
         <a href="/ecosystem/?category=tools#alt-research-evm-rattle" class="rule-cell rule-cell-link">
           <span class="tag tag-ok">[VERIFIED EVM]</span>
           <h3 style="margin-top:0.45rem;">alt-research/evm-rattle</h3>
@@ -350,53 +390,13 @@ const jsonLd = [
           </p>
           <span class="cell-meta">IN /ECOSYSTEM →</span>
         </a>
-        <a href="/ecosystem/?category=tools#brianbland-sidewinder" class="rule-cell rule-cell-link">
-          <span class="tag tag-ok">[BASE NODE / JIT]</span>
-          <h3 style="margin-top:0.45rem;">BrianBland/sidewinder</h3>
+        <a href="/ecosystem/?category=tools#rattle-show-unofficial-showcase" class="rule-cell rule-cell-link">
+          <span class="tag tag-warn">[SHOWCASE]</span>
+          <h3 style="margin-top:0.45rem;">rattle.show</h3>
           <p style="font-size:0.9rem; margin:0;">
-            Zero-dependency Base node &amp; block builder with a custom no-LLVM x86-64 JIT
-            following &gt;2.4M live mainnet blocks (79/87 crates proved; ~1.5× faster than Reth’s
-            <code>evm2</code> in author benchmarks).
-          </p>
-          <span class="cell-meta">IN /ECOSYSTEM →</span>
-        </a>
-        <a href="/ecosystem/?category=tools#bastianmillan-rattlesnake" class="rule-cell rule-cell-link">
-          <span class="tag tag-ok">[VERIFIED VM · FANG]</span>
-          <h3 style="margin-top:0.45rem;">rattlesnake Christmas Release</h3>
-          <p style="font-size:0.9rem; margin:0;">
-            Solana sBPF VM adds Fang’s proved per-instruction machine-code checker (0 diffs vs.
-            Agave 4.5.1; 2.2×–4.4× faster 128-block mainnet replay on one core; 12 Rust wrapper
-            promises tested).
-          </p>
-          <span class="cell-meta">IN /ECOSYSTEM →</span>
-        </a>
-        <a href="/ecosystem/?category=tools#krshs90-rattle-guard" class="rule-cell rule-cell-link">
-          <span class="tag tag-warn">[TCB AUDITOR v0.5]</span>
-          <h3 style="margin-top:0.45rem;">Krshs90/rattle-guard</h3>
-          <p style="font-size:0.9rem; margin:0;">
-            Zero-dep Rust CLI, MCP server, LSP, GitHub Action, and browser Contract Lab with 29
-            rules, <code>mutate</code>, optional AnTT <code>prove</code>, and a scoring rule proved
-            in Rattle itself.
-          </p>
-          <span class="cell-meta">IN /ECOSYSTEM →</span>
-        </a>
-        <a href="/ecosystem/?category=audits#http-1-1-multi-language-verification-blood-rattle-c-lean" class="rule-cell rule-cell-link">
-          <span class="tag tag-err">[SPEC COMPLETENESS]</span>
-          <h3 style="margin-top:0.45rem;">HTTP/1.1 in Blood, Rattle &amp; Lean</h3>
-          <p style="font-size:0.9rem; margin:0;">
-            David Fowler built an HTTP/1.1 parser across Blood, Rattle, and C# — showing how an
-            incomplete spec let Rattle prove code while Lean proved two conflicting
-            <code>103 Early Hints</code> behaviors satisfied it.
-          </p>
-          <span class="cell-meta">IN /ECOSYSTEM →</span>
-        </a>
-        <a href="/ecosystem/?category=discussions#llm-performance-hillclimbing-production-readiness" class="rule-cell rule-cell-link">
-          <span class="tag">[CREATOR Q&amp;A]</span>
-          <h3 style="margin-top:0.45rem;">LLM Performance Hillclimbing</h3>
-          <p style="font-size:0.9rem; margin:0;">
-            Replying to a 37×-faster Rattle ESLint rewrite, Sujay Jayakar explained formalization’s
-            biggest speed win is letting LLMs autonomously hillclimb on novel algorithms under a
-            trustworthy spec.
+            Unofficial exhibition of ~12 Rattle programs and proofs (sister site to
+            <code>madewithrattle.com</code>), detailing what is proved, what is not, and how to run
+            each project.
           </p>
           <span class="cell-meta">IN /ECOSYSTEM →</span>
         </a>

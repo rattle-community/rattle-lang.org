@@ -64,6 +64,26 @@
     "description": "Unofficial exhibition of about a dozen Rattle programs and proofs (sister site to madewithrattle.com), presenting one work per screen with pages detailing what is proved, what is not, and how to run it, linked to each project's own documents."
   },
   {
+    "title": "codejunkie99/rattlecraft",
+    "url": "https://github.com/codejunkie99/rattlecraft",
+    "category": "tools",
+    "author": "codejunkie99 (Community)",
+    "date": "2026-12-25",
+    "tag": "Photo Editor",
+    "status": "has-proofs",
+    "description": "Viral layered photo editor (284+ stars; PSD/PSB/PNG/JPEG/TIFF/WebP/SVG/PDF, 54 tools, 1,007 commands, Rune GPU desktop UI, web, CLI & MCP server) with a Rust engine and 244 AnTT theorems covering engine and file-format math formulas (plus a pure-Rattle core). Caveats: proofs cover formulas, not the complete program; Photoshop benchmarks have not yet been run (RattleCraft alone timed on a 234 MB 20-layer 4K PSD)."
+  },
+  {
+    "title": "mikekelly/rattle-mldsa",
+    "url": "https://github.com/mikekelly/rattle-mldsa",
+    "category": "tools",
+    "author": "Mike Kelly (@mikekelly)",
+    "date": "2026-12-23",
+    "tag": "Post-Quantum Crypto",
+    "status": "has-proofs",
+    "description": "FIPS 204 ML-DSA-65 and ML-DSA-87 post-quantum signatures in Rattle (ported from Cryspen’s libcrux-ml-dsa, using mikekelly/rattle-sha3). Proves #[total] safety across all of mldsa, keygen (Algorithm 6) and verify (Algorithm 3) against an AnTT FIPS 204 twin (2^64 sampler cap), signing on the first 814 attempts, 129 refl KAT theorems, and a UB-free mldsacli binary; OpenSSL 3.5 interop tested. Research code: unaudited, no constant-time or erasure proofs."
+  },
+  {
     "title": "alt-research/evm-rattle",
     "url": "https://github.com/alt-research/evm-rattle",
     "category": "tools",
@@ -391,7 +411,7 @@
     "date": "2026-12-20",
     "tag": "Trading UI",
     "status": "has-proofs",
-    "description": "Fast-rising (1,280+ GitHub stars) open-source TradingView alternative in one native Rattle binary with 0 dependencies, 130 KB terminal UI, ~8 MB RAM for 30 days of 4-market data, 8 indicators, bar replay, and paper trading (includes AnTT proof file; not independently audited)."
+    "description": "Fast-rising (1,710+ GitHub stars) open-source TradingView alternative in one native Rattle binary with 0 dependencies, 130 KB terminal UI, ~8 MB RAM for 30 days of 4-market data, 8 indicators, bar replay, and paper trading (includes AnTT proof file; not independently audited)."
   },
   {
     "title": "pnp.fun/rattle-json (rattle-json-ratchets)",
@@ -538,10 +558,10 @@
     "url": "https://github.com/BastianMIllan/rattlesnake",
     "category": "tools",
     "author": "Bastian Milan (@Kvothe_Web3)",
-    "date": "2026-12-25",
+    "date": "2026-12-26",
     "tag": "Verified VM",
     "status": "has-proofs",
-    "description": "Solana sBPF (v0 & v3) interpreter, verifier, and experimental Fang compiler/JIT in Rattle proved against a formal sBPF spec (0 diffs across millions of Agave 4.5.1 runs; companion paper at rattlesnake.codes). Dec 24–25 Christmas release proved Fang’s per-instruction machine-code checker (falling back to the proved interpreter), assuming 12 tested Rust wrapper promises; author reports 2.2×–4.4× faster 128-block mainnet replay than Agave on one core (research project; unaudited)."
+    "description": "Solana sBPF (v0 & v3) interpreter, verifier, Fang JIT, and ML-DSA-44 post-quantum signature verifier in Rattle (starred and praised by co-creator Sujay Jayakar on Dec 26; companion paper at rattlesnake.codes). Proves sBPF execution (0 diffs vs. Agave 4.5.1), Fang’s per-instruction machine-code checker (2.2×–4.4× faster 128-block replay on one core; 12 Rust wrapper promises tested), and FIPS 204 ML-DSA-44 verification (0 axioms, 0 diffs across 13.6M–30.2M random cases, 25,532 border cases & 195 vectors vs. 5 libraries; portable 62.8–67.4 µs). Research project; unaudited."
   },
   {
     "title": "Bndrwe/bob",
@@ -701,13 +721,13 @@
     "description": "Stanford PhD research project cited by Sujay Jayakar as a major design influence on Rattle’s architecture."
   },
   {
-    "title": "HTTP/1.1 Multi-Language Verification (Blood, Rattle, C# + Lean)",
-    "url": "https://x.com/davidfowl/status/2135806496143561058",
+    "title": "davidfowl/wirelab (HTTP/1.1 in C#, Blood & Rattle + Lean/TLA+)",
+    "url": "https://github.com/davidfowl/wirelab",
     "category": "audits",
     "author": "David Fowler (@davidfowl)",
-    "date": "2026-12-23",
+    "date": "2026-12-26",
     "tag": "Spec Completeness",
-    "description": "Microsoft ASP.NET / Kestrel architect built an HTTP/1.1 parser across Blood, Rattle, and C# targeting request-smuggling CVEs. Illustrated the spec-completeness trap concretely: deliberately removing a rule let Rattle still prove the code while Lean proved two conflicting 103 Early Hints behaviors satisfied the incomplete spec; paired Rattle proofs (strict CRLF vs. single-LF, Transfer-Encoding transitions) with Lean proofs over all 256 byte values and arbitrary coding lists."
+    "description": "Open-sourced (Dec 26) multi-language HTTP/1.1 server & client science project by Microsoft’s ASP.NET / Kestrel architect, built from scratch over TCP in C# (.NET 11), Blood, and Rattle against one shared spec, conformance kit, and 585 replay cases (nginx, Kestrel, Go, Node). Tracks 24 CVEs (22 linked to a Lean property + regression/negative control, 11 to a native Rattle component proof, 7 to a TLA+ model, and 0 end-to-end prevention proofs) and publishes the 103 Early Hints counterexample (evidence/OUTSTANDING.md, lean/Outstanding.lean) showing how a broken client still satisfied a weaker proved property when RFC 9112 §9.2 was omitted."
   },
   {
     "title": "Sinapsi 5-Arm AI Verification Study: Rust vs. Rattle vs. Verus vs. Kani vs. Lean 4",
@@ -837,12 +857,12 @@
   },
   {
     "title": "#[total] Termination vs. Resource Bounds & Time Credits",
-    "url": "https://x.com/sujayakar314/status/2134800797372416319",
+    "url": "https://x.com/sujayakar314/status/2136450927255069000",
     "category": "discussions",
-    "author": "Justin Pryor (@pryor_justin) & Sujay Jayakar (@sujayakar314)",
-    "date": "2026-12-20",
+    "author": "Justin Pryor (@pryor_justin), Kevin (@dj_d_sol) & Sujay Jayakar (@sujayakar314)",
+    "date": "2026-12-25",
     "tag": "Complexity",
-    "description": "Red-team test showed a #[total] function that provably terminates yet recurses 2^64 deep and hangs in practice. Sujay confirmed Rattle does not yet prove resource or complexity bounds, citing separation logic with time credits as a future path."
+    "description": "Red-team test showed a #[total] function that provably terminates yet recurses 2^64 deep and hangs in practice. Sujay confirmed Rattle does not yet prove resource or complexity bounds; on Dec 25 he pointed to the Iris time-credits paper (2019-esop-time.pdf) as a separation-logic approach, noting the open problem of expressing bounds cross-platform at MIR level while tying them to chip performance — and in an adjacent reply confirmed compute-bound hotspots can use verified asm fn inline assembly."
   },
   {
     "title": "Binary Verification, Side Channels & Verified Inline ASM",
