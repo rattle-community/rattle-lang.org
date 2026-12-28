@@ -966,5 +966,15 @@
     "tag": "Mutation Testing",
     "status": "tooling",
     "description": "Lockfile-first Rattle package manager prototype (rattle-pm) and contract mutation tester (contract-mutate-rt): drops or falsifies requires/ensures clauses, rebuilds with Bazel, and records whether proofs still hold (288 mutants across 6 crates at a pinned revision; exports v0.4 coverage reports)."
+  },
+  {
+    "title": "fwmu/rat-sdk",
+    "url": "https://github.com/fwmu/rat-sdk",
+    "category": "tools",
+    "author": "r4hu1 (@r4hu1k)",
+    "date": "2026-12-27",
+    "tag": "Solana",
+    "status": "has-proofs",
+    "description": "Library and starter for writing Solana programs in Rattle. Proves account parsing, vault and escrow checks, and bonding-curve price rules; CI also breaks the proved code on purpose and expects Rattle to refuse it. The unsafe glue and calls into other programs are only tested, and programs are compiled through Rust, so no proof covers the deployed bytecode. Experimental; unaudited."
   }
 ]
