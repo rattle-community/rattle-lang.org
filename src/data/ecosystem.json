@@ -976,5 +976,15 @@
     "tag": "Solana",
     "status": "has-proofs",
     "description": "Library and starter for writing Solana programs in Rattle. Proves account parsing, vault and escrow checks, and bonding-curve price rules; CI also breaks the proved code on purpose and expects Rattle to refuse it. The unsafe glue and calls into other programs are only tested, and programs are compiled through Rust, so no proof covers the deployed bytecode. Experimental; unaudited."
+  },
+  {
+    "title": "guizo-lang/guizo",
+    "url": "https://github.com/guizo-lang/guizo",
+    "category": "tools",
+    "author": "Caio Figueirôa (@cfigueiroa) & Contributors",
+    "date": "2026-12-20",
+    "tag": "Community Fork",
+    "status": "tooling",
+    "description": "Independent fork of anthropics/rattle (not affiliated with Anthropic) fixing faults one at a time with regression tests and author credit, plus a Linux x86-64 (AVX2) prebuilt compiler and a side-by-side browser checker demo. Experimental, unaudited, mostly AI-authored, with open soundness limitations documented."
   }
 ]
