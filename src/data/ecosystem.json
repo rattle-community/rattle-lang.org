@@ -938,6 +938,46 @@
     "description": "Web framework with HTTP/1.1 & HTTP/2, TLS 1.3, HTTP client, OpenTelemetry, and SQLite/MySQL/PostgreSQL/libSQL drivers. Every crate is proved memory safe (to x86-64 without C; MIR-only assuming C FFI safety for SQLite), with functional contracts on HTTP/H2/HPACK/JSON/multipart/MySQL readers. Experimental; unaudited."
   },
   {
+    "title": "OpenRattle Agent (Zdgsd/OpenRattle)",
+    "url": "https://github.com/Zdgsd/OpenRattle",
+    "category": "tools",
+    "author": "Sadok Bouzayen (@Zdgsd)",
+    "date": "2026-12-27",
+    "tag": "Coding Agent",
+    "status": "tooling",
+    "description": "Independent Rattle-based coding-agent experiment: machine-checkable control logic, safer tool execution and verification-aware development. Ships a Linux source installer (git clone + ./install.py); no public prebuilt binary yet. Reviewed by Rattle Apps as a research prototype (proved math files vs unproved application; tests pass, proofs not rerun)."
+  },
+  {
+    "title": "openrattleorg/rattle",
+    "url": "https://github.com/openrattleorg/rattle",
+    "category": "tools",
+    "author": "Open Rattle (@openrattleorg) & Contributors",
+    "date": "2026-12-27",
+    "tag": "Community Fork",
+    "status": "tooling",
+    "description": "Community fork of anthropics/rattle (not affiliated with Anthropic) that keeps a declared answer key in the loop: tools/check.py re-checks every PR in CI and MISTAKES.yaml records learned constraints."
+  },
+  {
+    "title": "Zdgsd/rattle-pm (contract-mutate-rt)",
+    "url": "https://github.com/Zdgsd/rattle-pm",
+    "category": "tools",
+    "author": "Sadok Bouzayen (@Zdgsd)",
+    "date": "2026-12-27",
+    "tag": "Mutation Testing",
+    "status": "tooling",
+    "description": "Lockfile-first Rattle package manager prototype (rattle-pm) and contract mutation tester (contract-mutate-rt): drops or falsifies requires/ensures clauses, rebuilds with Bazel, and records whether proofs still hold (288 mutants across 6 crates at a pinned revision; exports v0.4 coverage reports)."
+  },
+  {
+    "title": "fwmu/rat-sdk",
+    "url": "https://github.com/fwmu/rat-sdk",
+    "category": "tools",
+    "author": "r4hu1 (@r4hu1k)",
+    "date": "2026-12-27",
+    "tag": "Solana",
+    "status": "has-proofs",
+    "description": "Library and starter for writing Solana programs in Rattle. Proves account parsing, vault and escrow checks, and bonding-curve price rules; CI also breaks the proved code on purpose and expects Rattle to refuse it. The unsafe glue and calls into other programs are only tested, and programs are compiled through Rust, so no proof covers the deployed bytecode. Experimental; unaudited."
+  },
+  {
     "title": "guizo-lang/guizo",
     "url": "https://github.com/guizo-lang/guizo",
     "category": "tools",
@@ -945,6 +985,6 @@
     "date": "2026-12-20",
     "tag": "Community Fork",
     "status": "tooling",
-    "description": "Independent, unofficial fork of anthropics/rattle that corrects faults one at a time, each with a regression test and the name of who wrote it. Prebuilt compiler for Linux x86-64 (AVX2), and a page that runs the original checker and the fork's side by side in the browser. Experimental and unaudited, mostly written by AI agents, with known open ways to a false proof listed in its docs. Not affiliated with Anthropic."
+    "description": "Independent fork of anthropics/rattle (not affiliated with Anthropic) fixing faults one at a time with regression tests and author credit, plus a Linux x86-64 (AVX2) prebuilt compiler and a side-by-side browser checker demo. Experimental, unaudited, mostly AI-authored, with open soundness limitations documented."
   }
 ]
