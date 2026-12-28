@@ -977,6 +977,56 @@
     "description": "Web framework with HTTP/1.1 & HTTP/2, TLS 1.3, HTTP client, OpenTelemetry, and SQLite/MySQL/PostgreSQL/libSQL drivers. Every crate is proved memory safe (to x86-64 without C; MIR-only assuming C FFI safety for SQLite), with functional contracts on HTTP/H2/HPACK/JSON/multipart/MySQL readers. Experimental; unaudited."
   },
   {
+    "title": "jsl/cascabel",
+    "url": "https://github.com/jsl/cascabel",
+    "category": "tools",
+    "author": "Justin Leitgeb (@jsl)",
+    "date": "2026-12-25",
+    "tag": "Web Framework",
+    "status": "has-proofs",
+    "description": "Web framework with typed routes, forms, WebSockets and SQLite, plus standalone libraries. The v0.2.2 release run proved 109 of 121 Bazel targets, and scope varies: the server for memory safety, not behaviour; SQLite and TLS conditional on foreign-code assumptions. The JavaScript client is tested, not proved. Experimental; unaudited."
+  },
+  {
+    "title": "jsl/cascabel (civil)",
+    "url": "https://github.com/jsl/cascabel/tree/main/civil",
+    "category": "tools",
+    "author": "Justin Leitgeb (@jsl)",
+    "date": "2026-12-25",
+    "tag": "Library",
+    "status": "has-proofs",
+    "description": "Calendar dates, times and instants, with ISO 8601 and RFC 3339 text. The cascabel_civil crate is proved: every function total, plus its stated contracts, with no axioms. That the parsers accept only valid text is tested, not proved. Its contracts have not had human review. Part of jsl/cascabel; works without the framework. Experimental; unaudited."
+  },
+  {
+    "title": "jsl/cascabel (money)",
+    "url": "https://github.com/jsl/cascabel/tree/main/money",
+    "category": "tools",
+    "author": "Justin Leitgeb (@jsl)",
+    "date": "2026-12-25",
+    "tag": "Library",
+    "status": "has-proofs",
+    "description": "Decimals and money with named rounding and no floats. The cascabel_money crate is proved: 116 of 116 items, with no axioms. The currency table is copied by hand and trusted; that each currency type matches its table entry is tested, not proved. Part of jsl/cascabel; works without the framework. Experimental; unaudited."
+  },
+  {
+    "title": "jsl/cascabel (pdf)",
+    "url": "https://github.com/jsl/cascabel/tree/main/pdf",
+    "category": "tools",
+    "author": "Justin Leitgeb (@jsl)",
+    "date": "2026-12-25",
+    "tag": "Library",
+    "status": "has-proofs",
+    "description": "PDF writer for invoices, statements and receipts, with no IO. The cascabel_pdf crate is proved: 150 of 150 items, with no axioms. Page placement and whole-file structure, such as cross-reference offsets, are tested, not proved. Part of jsl/cascabel; works without the framework. Experimental; unaudited."
+  },
+  {
+    "title": "jsl/cascabel (xlsx)",
+    "url": "https://github.com/jsl/cascabel/tree/main/xlsx",
+    "category": "tools",
+    "author": "Justin Leitgeb (@jsl)",
+    "date": "2026-12-25",
+    "tag": "Library",
+    "status": "has-proofs",
+    "description": "Spreadsheet (.xlsx) writer. The cascabel_xlsx crate is proved: all 78 functions total, plus their stated contracts, with no axioms. CRC-32, the ZIP layout and the validity of the files are tested (with openpyxl, not Excel or LibreOffice), not proved. Part of jsl/cascabel; works without the framework. Experimental; unaudited."
+  },
+  {
     "title": "OpenRattle Agent (Zdgsd/OpenRattle)",
     "url": "https://github.com/Zdgsd/OpenRattle",
     "category": "tools",
