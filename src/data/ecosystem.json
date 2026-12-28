@@ -986,5 +986,15 @@
     "tag": "Community Fork",
     "status": "tooling",
     "description": "Independent fork of anthropics/rattle (not affiliated with Anthropic) fixing faults one at a time with regression tests and author credit, plus a Linux x86-64 (AVX2) prebuilt compiler and a side-by-side browser checker demo. Experimental, unaudited, mostly AI-authored, with open soundness limitations documented."
+  },
+  {
+    "title": "proven-api/Proven",
+    "url": "https://github.com/proven-api/Proven",
+    "category": "tools",
+    "author": "Szymon Paluch (@hculap)",
+    "date": "2026-12-26",
+    "tag": "API Framework",
+    "status": "has-proofs",
+    "description": "Experimental Rattle API framework for coding agents (independent of Anthropic). Its standalone Bazel voting crate proves typed handlers and dispatch in AnTT, while HTTP/JSON layers are covered by separate tests and the development preview is unverified."
   }
 ]
