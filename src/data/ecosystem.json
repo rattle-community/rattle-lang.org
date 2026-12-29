@@ -987,6 +987,16 @@
     "description": "Web framework with typed routes, forms, WebSockets and SQLite, plus standalone libraries (civil, money, pdf, xlsx). The v0.2.2 release run proved 109 of 121 Bazel targets, and scope varies: the server for memory safety, not behaviour; SQLite and TLS conditional on foreign-code assumptions. The JavaScript client is tested, not proved. Experimental; unaudited."
   },
   {
+    "title": "parasxos/rattle-arm64",
+    "url": "https://github.com/parasxos/rattle-arm64",
+    "category": "tools",
+    "author": "Paris Moschovakos (@parasxos)",
+    "date": "2026-12-28",
+    "tag": "ARM64 Port",
+    "status": "has-proofs",
+    "description": "Independent port of Rattle to Apple Silicon (macOS Homebrew) and ARM64 Linux, with hardware instruction checks and a browser demo. Includes AnTT proofs for a specific ARM64 Linux cat executable (conditional on ARM64/Linux models and x86-like memory ordering); arbitrary builds and Mac binaries are not proved. Unaudited."
+  },
+  {
     "title": "OpenRattle Agent (Zdgsd/OpenRattle)",
     "url": "https://github.com/Zdgsd/OpenRattle",
     "category": "tools",
