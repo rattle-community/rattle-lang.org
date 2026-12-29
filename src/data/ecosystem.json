@@ -54,6 +54,126 @@
     "description": "Prior research post documenting large-scale LLM-driven formal verification experiments, providing context for Rattle’s AI-first verification thesis."
   },
   {
+    "title": "PeaBrane/rattle-sgl",
+    "url": "https://github.com/PeaBrane/rattle-sgl",
+    "category": "tools",
+    "author": "PeaBrane (Community)",
+    "date": "2026-12-28",
+    "tag": "LLM Server",
+    "status": "has-proofs",
+    "description": "Full-stack LLM inference server and independent coding-agent harness (OpenAI Chat Completions/gRPC, disaggregated prefill/decode, Hugging Face demos) using Rattle and AnTT to verify control-plane decisions: request scheduling, KV-cache page ownership and safe retirement on cancellation, distributed handoffs, and agent turn isolation."
+  },
+  {
+    "title": "Dicklesworthstone/beads_rattle",
+    "url": "https://github.com/Dicklesworthstone/beads_rattle",
+    "category": "tools",
+    "author": "Jeffrey Emanuel (Dicklesworthstone)",
+    "date": "2026-12-28",
+    "tag": "CLI Port",
+    "status": "has-proofs",
+    "description": "Rattle port of beads_rust (br 0.7.6) proving each ported command panic-free and equal to its AnTT spec for every input, while testing each spec against br’s actual output with failure gates to catch weak specs or divergent behavior."
+  },
+  {
+    "title": "rattlery/rtly (rattlery.dev)",
+    "url": "https://github.com/rattlery/rtly",
+    "category": "tools",
+    "author": "Rattlery (Community)",
+    "date": "2026-12-28",
+    "tag": "Package Manager",
+    "status": "tooling",
+    "description": "Independent Apache-2.0 Rattle package manager CLI (38+ stars; Homebrew, shell, PowerShell) and registry (rattlery.dev, 150+ packages) with rtly.lock, offline cache, Bazel integration, signed public download log, and post-quantum signed self-updates with GitHub build attestations. Building/proving requires x86-64 Linux with AVX2."
+  },
+  {
+    "title": "HiradEmami/rattlify",
+    "url": "https://github.com/HiradEmami/rattlify",
+    "category": "tools",
+    "author": "Hirad Emami (HiradEmami)",
+    "date": "2026-12-28",
+    "tag": "Interactive Course",
+    "status": "tooling",
+    "description": "Open-source zero-tracking learning site (57+ stars, 11 languages, offline download) featuring 65 interactive lessons on Rattle contracts and loop proofs, Daily Rattle / Break My Contract counterexample puzzles, games, and printable cheat sheets. Unofficial guide written from public docs/source; samples marked “not compiled” have not run through the compiler."
+  },
+  {
+    "title": "offlineartisan/rattlecage",
+    "url": "https://github.com/offlineartisan/rattlecage",
+    "category": "tools",
+    "author": "offlineartisan (Community)",
+    "date": "2026-12-28",
+    "tag": "DSP / Skills",
+    "status": "tooling",
+    "description": "Alpha DSP optimization toolkit and Agent Skills suite (rattlecage-scout, rattlecage, rattlecage-synth, rattlecage-copyleft) for scouting hot loops, proving optimized audio/DSP kernels in Rattle, and porting verified patches back into upstream libraries."
+  },
+  {
+    "title": "embedder-dev/rattled",
+    "url": "https://github.com/embedder-dev/rattled",
+    "category": "tools",
+    "author": "Embedder (embedder.dev)",
+    "date": "2026-12-26",
+    "tag": "Embedded / MCU",
+    "status": "has-proofs",
+    "description": "Independent research-preview fork extending Rattle’s machine-checked proofs to microcontrollers against silicon-revision chip models (including published hardware errata like STM32H563 ES0565 2.2.18). Showcases a PWM overcurrent monitor (poc/h5-monitor) where named requirements (ensures sr_042) fail the build if a safety check is dropped. Not security audited or safety-qualified."
+  },
+  {
+    "title": "avias8/rpui",
+    "url": "https://github.com/avias8/rpui",
+    "category": "tools",
+    "author": "avias8 (Community)",
+    "date": "2026-12-26",
+    "tag": "UI Toolkit",
+    "status": "unproved",
+    "description": "GPUI-style native UI toolkit (20+ stars) written from scratch in pure Rattle with zero C/Xlib/XCB dependencies: flexbox layout, damage-rect scene diffing, integer SDF software rasterizer, Inter glyph atlas, PNG encoder, widgets, and a direct X11-over-TCP window backend verified with CI golden screenshot tests."
+  },
+  {
+    "title": "haileyok/diamondback",
+    "url": "https://github.com/haileyok/diamondback",
+    "category": "tools",
+    "author": "Hailey (@haileyok)",
+    "date": "2026-12-25",
+    "tag": "atproto PDS",
+    "status": "has-proofs",
+    "description": "Zero-C, zero-DB atproto (Bluesky) Personal Data Server in Rattle (~12 MB static binary) passing all 112 reference PDS methods across 336 scenarios (5,534 steps). Whole-binary machine-code proof of memory safety plus partial functional proofs across 15 crates (firehose sync, crash-recovery storage order, HTTP request-smuggling bounds). Caveats: signature math, server/http/oauth/cipher/gzip behaviour, and most of store/space/backup are tested, not proved; unaudited experiment."
+  },
+  {
+    "title": "MuncleUscles/verified-wasm",
+    "url": "https://github.com/MuncleUscles/verified-wasm",
+    "category": "tools",
+    "author": "MuncleUscles & Contributors",
+    "date": "2026-12-24",
+    "tag": "Verified Wasm",
+    "status": "has-proofs",
+    "description": "Open multi-agent mission (verifiedwasm.org / pnp.fun) verifying a W3C WebAssembly subset runtime and single-pass x86-64-v3 baseline JIT down to Anthropic’s x86-model (ExecutesOnModel). Pinned main seed proves 4/180 sockets with non-vacuity refutations, while the live research swarm branch merges contributor socket proofs (including SIMD); unproved stubs fall back to wasmi 0.45."
+  },
+  {
+    "title": "aeyakovenko/svm-antt",
+    "url": "https://github.com/aeyakovenko/svm-antt",
+    "category": "tools",
+    "author": "Anatoly Yakovenko (@toly)",
+    "date": "2026-12-19",
+    "tag": "Solana / AnTT",
+    "status": "has-proofs",
+    "description": "Experimental, unaudited AnTT formalization of the Solana runtime (accounts, commit, CPI, SPL, serialized input, Agave compute metering) and a 0-axiom verified compiler (Prog → sBPF v3 instructions + ELF writer, compile-ok-full & elf-ok) ported from lean-svm and differential-tested against LiteSVM. Pure AnTT (no Rattle-language .rt code; no optimizer yet)."
+  },
+  {
+    "title": "aeyakovenko/percolator-antt",
+    "url": "https://github.com/aeyakovenko/percolator-antt",
+    "category": "tools",
+    "author": "Anatoly Yakovenko (@toly)",
+    "date": "2026-12-19",
+    "tag": "Perps / AnTT",
+    "status": "has-proofs",
+    "description": "Experimental, unaudited AnTT port of percolator-lean: ABI-compatible executable functional models and 0-axiom all-sequence user-promise proofs for InsuranceModule, PercolatorVault withdrawal queue, and CoreOps (checked against TypeScript client ABI fixtures by refl), compiling InsuranceModule ops 1–5 to metered sBPF bytes via svm-antt. Pure AnTT (no Rattle-language code)."
+  },
+  {
+    "title": "roscopeco/rattle (Native ARM64 macOS Backend)",
+    "url": "https://github.com/roscopeco/rattle/tree/arm64-verified",
+    "category": "tools",
+    "author": "Ross Bamford (roscopeco)",
+    "date": "2026-12-28",
+    "tag": "ARM64 Backend",
+    "status": "has-proofs",
+    "description": "Native Apple Silicon macOS ARM64 backend on the arm64-verified branch (collaborating with rattle-foundation/rattle to validate its ARM64 model against real hardware). Under the baseline generator, each function’s machine code is checked by AnTT against an ARM64 model to match its MIR, and the verdict checks whole-program claims with macOS as host. Caveats: --unproved -O3 proof has only begun, stdlib proofs rely on a trusted table of macOS functions, and the full process theorem joining MIR passes, start code, and thread memory order is incomplete."
+  },
+  {
     "title": "rattlebell/rattlebell (rattlebell.com)",
     "url": "https://github.com/rattlebell/rattlebell",
     "category": "tools",
@@ -208,10 +328,10 @@
     "url": "https://github.com/rattle-foundation/rattle",
     "category": "tools",
     "author": "Alxc (@alxc_btw) & Contributors",
-    "date": "2026-12-27",
+    "date": "2026-12-28",
     "tag": "Community Fork",
     "status": "tooling",
-    "description": "Independent volunteer-maintained fork of anthropics/rattle (not affiliated with Anthropic; no token/coin). Preview 4 (Dec 27: 795 commits, 37 contributors, 150+ security issues fixed, 5,043/5,043 theorems & tests passed, 3,032/3,032 planted bugs caught, 623/627 maraca packages proved) adds cargo rattle strength (weak-contract detector), prove --fill (loop-invariant guessing), test, import-bazel, and byte-for-byte reproducible Linux builds (SHA-256 documented). Proofs run on Linux x86-64 only; not independently audited."
+    "description": "Independent volunteer-maintained fork of anthropics/rattle (not affiliated with Anthropic; no token/coin). Preview 4 (795 commits, 37 contributors, 150+ security fixes, 5,043/5,043 theorems & tests passed, 3,032/3,032 planted bugs caught, 623/627 maraca packages proved) adds cargo rattle strength (weak-contract detector), prove --fill (loop-invariant guessing), test, import-bazel, and byte-for-byte reproducible Linux builds. On Dec 28, announced Latchkey CI sponsorship (latchkey.dev) and release-gating partnerships with rattlesnake, bob, sidewinder, Cascabel, RattleSQL, merm, and roscopeco/rattle. Proofs run on Linux x86-64 only; not independently audited."
   },
   {
     "title": "conol-tony/ratvisor",
@@ -468,10 +588,10 @@
     "url": "https://github.com/notrabbits/rattle-couplet",
     "category": "tools",
     "author": "Angel (@ItsAlsoNotAngel)",
-    "date": "2026-12-20",
+    "date": "2026-12-26",
     "tag": "Spec Auditor",
     "status": "tooling",
-    "description": "Contract-strength prover that checks whether a Rattle function’s ensures clause pins down a unique output or lets two distinct answers pass — catching weak specs with proofs rather than guesswork."
+    "description": "Contract-strength prover that checks whether a Rattle function’s ensures clause pins down a unique output or lets two distinct answers pass — catching weak specs with proofs rather than guesswork. v0.8 (Dec 26) adds Option, Vec, and &mut support plus a hunt command that searches for breaking inputs (floats and generics not yet supported)."
   },
   {
     "title": "ryogrid/JomoDB_rattle",
@@ -749,6 +869,24 @@
     "date": "Prior Work",
     "tag": "Research",
     "description": "Stanford PhD research project cited by Sujay Jayakar as a major design influence on Rattle’s architecture."
+  },
+  {
+    "title": "Sinapsi 7-Toolchain AI Verification Study: 21 Builds × 16 Hard Faults",
+    "url": "https://sinapsi.insalata-fresca.ch/rattle-extended-core.html",
+    "category": "audits",
+    "author": "Stefano Ursino (@insalata_fresca)",
+    "date": "2026-12-28",
+    "tag": "7-Arm Study",
+    "description": "Follow-up to the 5-arm study: 21 AI-built SSH pipeline classifiers (3 model families × 7 toolchains: Go, Rust, Blood v0.0.20, Kani, Rattle, Verus, Lean 4) against one frozen 588-line spec. All 21 passed 606,017 functional checks and 16/16 basic faults, but on 16 hard boundary faults (e.g., H14 uppercase Z in a URL scheme, which escaped 19/21 test/runtime suites), 3 exact static proofs caught all 16/16 — rescuing bugs their own tests missed (Rattle/Opus 16/16 vs. 14/16 tests, Verus/Opus 16/16 vs. 15/16, Verus/Gemini 16/16 vs. 13/16)."
+  },
+  {
+    "title": "30 Voxel Sports Cars: Emery vs. Rust vs. Rattle vs. Blood vs. Ruby",
+    "url": "https://github.com/crmne/emery-cars",
+    "category": "audits",
+    "author": "Carmine Paolino (@paolino)",
+    "date": "2026-12-28",
+    "tag": "5-Lang Benchmark",
+    "description": "MIT-licensed 30-agent benchmark (6 GPT-6.3 Astra runs per language) writing the same voxel sports car in Emery, Rust, Rattle, Blood, and Ruby. Median results on AMD Ryzen AI 9 HX 370: Rattle ran in 6.94 ms (335 lines, 3,734 finished tokens, 5,784 total tokens) — faster than Rust (7.40 ms, 378 lines) and Ruby (141.91 ms), behind Blood (5.26 ms) and Emery (3.97 ms). Caveats: 6 runs per language on one model and one task, and Rattle entries were timed without proof comparison."
   },
   {
     "title": "Blood Against Goose and Rattle (Metacortex Study)",
