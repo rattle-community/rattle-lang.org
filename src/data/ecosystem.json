@@ -54,6 +54,16 @@
     "description": "Prior research post documenting large-scale LLM-driven formal verification experiments, providing context for Rattle’s AI-first verification thesis."
   },
   {
+    "title": "intergrado/manytop",
+    "url": "https://github.com/intergrado/manytop",
+    "category": "tools",
+    "author": "Intergrado (@intergrado-cg)",
+    "date": "2026-12-29",
+    "tag": "System Monitor",
+    "status": "has-proofs",
+    "description": "Cross-platform terminal dashboard (Linux, macOS, Windows) monitoring CPU, memory, and per-process usage across up to 64 SSH hosts, with offline --demo mode. AnTT proofs check 386/440 Rattle functions (294 total, 92 safety); shipped release binaries build with --unproved or Rust with no end-to-end executable proof."
+  },
+  {
     "title": "PeaBrane/rattle-sgl",
     "url": "https://github.com/PeaBrane/rattle-sgl",
     "category": "tools",
