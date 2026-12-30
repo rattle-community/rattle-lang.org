@@ -54,6 +54,66 @@
     "description": "Prior research post documenting large-scale LLM-driven formal verification experiments, providing context for Rattle’s AI-first verification thesis."
   },
   {
+    "title": "fazzatti/rattle-soroban",
+    "url": "https://github.com/fazzatti/rattle-soroban",
+    "category": "tools",
+    "author": "Fifo (@oi_fifo)",
+    "date": "2026-12-30",
+    "tag": "Stellar / Wasm",
+    "status": "has-proofs",
+    "description": "Compiles a subset of Rattle to WebAssembly for Stellar Soroban smart contracts (v0.4.0, offline single-file Linux/macOS packaging), running the upstream Rattle prover and checking emitted Wasm with reusable Soroban proofs (poll, SEP-41 token, 3-contract regulated vault); also offers --unverified build-sdk for existing Rust Soroban projects. Caveats: compiler proofs cover selected Wasm kernels only, the rest of the compiler and host remain trusted, and it is experimental/testnet-only."
+  },
+  {
+    "title": "PeaBrane/rattle-leetcode",
+    "url": "https://github.com/PeaBrane/rattle-leetcode",
+    "category": "tools",
+    "author": "PeaBrane (Community)",
+    "date": "2026-12-30",
+    "tag": "Verified Algos",
+    "status": "has-proofs",
+    "description": "All 75 problems from the LeetCode 75 study plan (plus Two Sum and 10 simulation/serving exercises) implemented in Rattle with AnTT contracts, exhaustive small-input runtime checks, and at least one deliberately broken variant per exercise that must fail at a named proof goal."
+  },
+  {
+    "title": "querygraph/rat & den.rattle.fast",
+    "url": "https://github.com/querygraph/rat",
+    "category": "tools",
+    "author": "Alexy (@ChiefScientist)",
+    "date": "2026-12-30",
+    "tag": "Package Manager",
+    "status": "tooling",
+    "description": "Apache-2.0 Rattle package manager (rat, with prebuilt Linux/macOS releases and GitHub build attestations) that checks versions against contracts, paired with the den.rattle.fast registry (querygraph/den; packages called scutes, re-proved offline in containers with keeper review and offline-signed index) and companion guide rattle.fast."
+  },
+  {
+    "title": "LTplus-AG/ifc-rattle",
+    "url": "https://github.com/LTplus-AG/ifc-rattle",
+    "category": "tools",
+    "author": "LTplus AG (Community)",
+    "date": "2026-12-29",
+    "tag": "BIM / IFC",
+    "status": "has-proofs",
+    "description": "MPL-2.0 formally verified IFC (ISO 10303-21 / EXPRESS) parser, validator, exact decimal placement engine, and zero-Python IFC4/IFC4X3 schema compilers in Rattle (v0.2.0; 0 axioms, 1,403/1,404 WHERE rules, 14 MVD profiles, 31 Linux x86-64 binaries, live certifier at certify.ifclite.dev) — showing exact decimal verdicts where binary64 floats disagree."
+  },
+  {
+    "title": "carrion256/rattle-vm",
+    "url": "https://github.com/carrion256/rattle-vm",
+    "category": "tools",
+    "author": "donblds (@donblds)",
+    "date": "2026-12-29",
+    "tag": "Contract VM",
+    "status": "unproved",
+    "description": "Contract VM lowering a single-threaded, no-float subset of Rattle MIR to compact .rvm bytecode executed by a no_std wasm32 interpreter with a NEAR host adapter (rattle-near), gas metering (gas-v1), and bounded differential sweeps against rattle interpret. Caveat: Phase 2 MIR refinement proofs and VerifiedRuntime are not yet implemented (unverified runtime)."
+  },
+  {
+    "title": "play.residua.dev/rattle-online/",
+    "url": "https://play.residua.dev/rattle-online/",
+    "category": "tools",
+    "author": "klaus (@klaus_mst)",
+    "date": "2026-12-29",
+    "tag": "Playground",
+    "status": "tooling",
+    "description": "Browser-based Rattle .rt semantics playground compiling .rt → RSX → LRC → Wasm (bypassing the upstream Rattle compiler) to test surface .rt syntax and execution semantics directly in the browser across 235 test files."
+  },
+  {
     "title": "intergrado/manytop",
     "url": "https://github.com/intergrado/manytop",
     "category": "tools",
@@ -62,6 +122,16 @@
     "tag": "System Monitor",
     "status": "has-proofs",
     "description": "Cross-platform terminal dashboard (Linux, macOS, Windows) monitoring CPU, memory, and per-process usage across up to 64 SSH hosts, with offline --demo mode. AnTT proofs check 386/440 Rattle functions (294 total, 92 safety); shipped release binaries build with --unproved or Rust with no end-to-end executable proof."
+  },
+  {
+    "title": "mangerik/mp4-rescue",
+    "url": "https://github.com/mangerik/mp4-rescue",
+    "category": "tools",
+    "author": "mangerik (Community)",
+    "date": "2026-12-28",
+    "tag": "Video Recovery",
+    "status": "has-proofs",
+    "description": "Experimental Rattle CLI that recovers video and audio from truncated MP4 recordings missing their moov atom using a healthy reference file. Proves the scanner terminates without panicking for any damaged bytes (non-overlapping, non-empty in-bounds frames) and H.264/H.265/AAC header readers never panic; frame completeness, header lengths/ordering, and CLI assembly are tested, not proved."
   },
   {
     "title": "PeaBrane/rattle-sgl",
@@ -338,10 +408,10 @@
     "url": "https://github.com/rattle-foundation/rattle",
     "category": "tools",
     "author": "Alxc (@alxc_btw) & Contributors",
-    "date": "2026-12-28",
+    "date": "2026-12-29",
     "tag": "Community Fork",
     "status": "tooling",
-    "description": "Independent volunteer-maintained fork of anthropics/rattle (not affiliated with Anthropic; no token/coin). Preview 4 (795 commits, 37 contributors, 150+ security fixes, 5,043/5,043 theorems & tests passed, 3,032/3,032 planted bugs caught, 623/627 maraca packages proved) adds cargo rattle strength (weak-contract detector), prove --fill (loop-invariant guessing), test, import-bazel, and byte-for-byte reproducible Linux builds. On Dec 28, announced Latchkey CI sponsorship (latchkey.dev) and release-gating partnerships with rattlesnake, bob, sidewinder, Cascabel, RattleSQL, merm, and roscopeco/rattle. Proofs run on Linux x86-64 only; not independently audited."
+    "description": "Independent volunteer-maintained fork of anthropics/rattle (not affiliated with Anthropic; no token/coin). Preview 4 (795 commits, 37 contributors, 150+ security fixes, 5,043/5,043 theorems & tests passed, 3,032/3,032 planted bugs caught, 623/627 maraca packages proved) adds cargo rattle strength (weak-contract detector), prove --fill (loop-invariant guessing), test, import-bazel, and byte-for-byte reproducible Linux builds. On Dec 28–29, added Latchkey CI sponsorship (latchkey.dev), release-gating partnerships (rattlesnake, bob, sidewinder, Cascabel, RattleSQL, merm, roscopeco/rattle), and merged PR #1101 enabling cargo rattle prove on Windows (proving x86-64 Linux targets via a proof kit). Not independently audited."
   },
   {
     "title": "conol-tony/ratvisor",
@@ -718,10 +788,10 @@
     "url": "https://github.com/BastianMIllan/rattlesnake",
     "category": "tools",
     "author": "Bastian Milan (@Kvothe_Web3)",
-    "date": "2026-12-26",
+    "date": "2026-12-30",
     "tag": "Verified VM",
     "status": "has-proofs",
-    "description": "Solana sBPF (v0 & v3) interpreter, verifier, Fang JIT, and ML-DSA-44 post-quantum signature verifier in Rattle (starred and praised by co-creator Sujay Jayakar on Dec 26; companion paper at rattlesnake.codes). Proves sBPF execution (0 diffs vs. Agave 4.5.1), Fang’s per-instruction machine-code checker (2.2×–4.4× faster 128-block replay on one core; 12 Rust wrapper promises tested), and FIPS 204 ML-DSA-44 verification (0 axioms, 0 diffs across 13.6M–30.2M random cases, 25,532 border cases & 195 vectors vs. 5 libraries; portable 62.8–67.4 µs). Research project; unaudited."
+    "description": "Solana sBPF (v0 & v3) interpreter, verifier, Fang JIT, ML-DSA-44 verifier, and proved on-chain programs in Rattle & AnTT (starred and praised by co-creator Sujay Jayakar; paper at rattlesnake.codes). Proves sBPF execution (0 diffs vs. Agave 4.5.1), Fang’s machine-code checker (replayed 44,018,916 signed Nasdaq-day swaps in 40.1 s / ~1.10M swaps/s on one gaming PC — 4.3× vs. Agave with GPU sigverify, 3.1× CPU-only), FIPS 204 ML-DSA-44 verification (0 axioms), and Dec 29–30 whole-ELF proofs via svm-antt for 62,184-byte swap.so (177–212 CU own code vs. PumpSwap’s 47K–48K CU, 226×–266× lighter) and 85,632-byte den.so (74 proof files, 1,754 declarations, 0 axioms, 151/151 planted mistakes rejected, double-checked with antt-core). Research project; unaudited."
   },
   {
     "title": "Bndrwe/bob",
@@ -879,6 +949,15 @@
     "date": "Prior Work",
     "tag": "Research",
     "description": "Stanford PhD research project cited by Sujay Jayakar as a major design influence on Rattle’s architecture."
+  },
+  {
+    "title": "Checking Kraken (AWS Doppio’s CPU Model) Against Anthropic’s Rattle",
+    "url": "https://builder.aws.com/content/3O8dj19m9CjNqcSbEAiPeLqUtZ9/checking-kraken-the-cpu-model-in-awss-doppio-against-anthropics-rattle",
+    "category": "audits",
+    "author": "AWS Builder Center (AWS AI Hero)",
+    "date": "2026-12-29",
+    "tag": "CPU Model Audit",
+    "description": "Independent cross-check of Kraken (the x86-64 processor model trusted by AWS’s verified Lean proof checker Doppio) against Anthropic Rattle’s x86-model, using Lean proofs and 168,320 hardware cases on Intel Xeon Platinum 8488C and AMD EPYC 9R14. Decoders agreed on all 62,626 instructions, 102/171 instruction forms were proved in Lean, and no real chip result fell outside both models — surfacing one Intel-profile BSR-of-zero discrepancy where Rattle matched Intel’s manual note on older CPUs (unused by Doppio), while 69/340 memory form/vendor combinations remain undecided."
   },
   {
     "title": "Sinapsi 7-Toolchain AI Verification Study: 21 Builds × 16 Hard Faults",

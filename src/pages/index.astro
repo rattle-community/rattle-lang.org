@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Term from '../components/Term.astro';
 import repoStatus from '../data/repo-status.json';
 
-const updatedDate = '2026-12-28';
+const updatedDate = '2026-12-30';
 
 const sections = [
   {
@@ -337,62 +337,60 @@ const jsonLd = [
     <div class="container">
       <div class="man-line">
         <h2 class="man-heading">LATEST FROM THE ECOSYSTEM</h2>
-        <span><time datetime={updatedDate}>DEC 28, 2026</time> · <a href="/ecosystem/">VIEW FULL INDEX →</a></span>
+        <span><time datetime={updatedDate}>DEC 30, 2026</time> · <a href="/ecosystem/">VIEW FULL INDEX →</a></span>
       </div>
       <div class="rule-grid rule-grid-3">
+        <a href="/ecosystem/?category=audits#checking-kraken-aws-doppio-s-cpu-model-against-anthropic-s-rattle" class="rule-cell rule-cell-link">
+          <span class="tag tag-err">[CPU MODEL AUDIT]</span>
+          <h3 style="margin-top:0.45rem;">AWS Doppio vs. Rattle x86</h3>
+          <p style="font-size:0.9rem; margin:0;">
+            Independent Lean + EC2 cross-check of AWS Doppio’s Kraken CPU model against Rattle’s
+            <code>x86-model</code>: 62,626/62,626 decoder agreement and 102/171 forms proved in Lean.
+          </p>
+          <span class="cell-meta">IN /ECOSYSTEM →</span>
+        </a>
+        <a href="/ecosystem/?category=tools#bastianmillan-rattlesnake" class="rule-cell rule-cell-link">
+          <span class="tag tag-ok">[WHOLE-ELF PROOFS]</span>
+          <h3 style="margin-top:0.45rem;">BastianMIllan/rattlesnake</h3>
+          <p style="font-size:0.9rem; margin:0;">
+            Proved 62 KB <code>swap.so</code> (177–212 CU, 226×–266× lighter than PumpSwap) and
+            85 KB <code>den.so</code> down to ELF bytes, plus 44M Nasdaq-day swaps in 40.1 s via Fang.
+          </p>
+          <span class="cell-meta">IN /ECOSYSTEM →</span>
+        </a>
         <a href="/ecosystem/?category=tools#rattle-foundation-rattle" class="rule-cell rule-cell-link">
-          <span class="tag tag-warn">[COMMUNITY FORK · P4]</span>
+          <span class="tag tag-warn">[COMMUNITY FORK · WIN]</span>
           <h3 style="margin-top:0.45rem;">rattle-foundation/rattle</h3>
           <p style="font-size:0.9rem; margin:0;">
-            Preview 4 ships 795 commits and 150+ security fixes, adding
-            <code>cargo rattle strength</code> (weak-contract detector),
-            <code>prove --fill</code>, <code>test</code>, and reproducible Linux builds.
+            Preview 4 (795 commits, 150+ security fixes) added Latchkey CI sponsorship and merged
+            PR #1101 enabling <code>cargo rattle prove</code> on Windows for x86-64 Linux targets.
           </p>
           <span class="cell-meta">IN /ECOSYSTEM →</span>
         </a>
-        <a href="/ecosystem/?category=tools#rattlebell-rattlebell-rattlebell-com" class="rule-cell rule-cell-link">
-          <span class="tag tag-warn">[PACKAGE REGISTRY]</span>
-          <h3 style="margin-top:0.45rem;">rattlebell.com (bell CLI)</h3>
+        <a href="/ecosystem/?category=tools#ltplus-ag-ifc-rattle" class="rule-cell rule-cell-link">
+          <span class="tag tag-ok">[BIM / IFC · 0 AXIOMS]</span>
+          <h3 style="margin-top:0.45rem;">LTplus-AG/ifc-rattle</h3>
           <p style="font-size:0.9rem; margin:0;">
-            Security-first package manager &amp; automated proof-scoring registry (0–100) —
-            <code>post_quantum</code> (ML-KEM, ML-DSA, SLH-DSA; 28 proved functions) hit 100/100 on
-            Dec 28.
+            Formally verified IFC/EXPRESS building-model validator and exact decimal placement
+            engine (v0.2.0; 1,403/1,404 <code>WHERE</code> rules, 0 axioms, zero-Python pipeline).
           </p>
           <span class="cell-meta">IN /ECOSYSTEM →</span>
         </a>
-        <a href="/ecosystem/?category=tools#jiayaoqijia-eth-rattle" class="rule-cell rule-cell-link">
-          <span class="tag tag-ok">[ETHEREUM CLIENT]</span>
-          <h3 style="margin-top:0.45rem;">jiayaoqijia/eth-rattle</h3>
+        <a href="/ecosystem/?category=tools#fazzatti-rattle-soroban" class="rule-cell rule-cell-link">
+          <span class="tag tag-ok">[STELLAR / WASM v0.4]</span>
+          <h3 style="margin-top:0.45rem;">fazzatti/rattle-soroban</h3>
           <p style="font-size:0.9rem; margin:0;">
-            Zero-dep Ethereum execution client (Frontier–Amsterdam + Hegotá): 4 release binaries
-            proved UB-free (0 axioms/unsafe), passing 1.2M+ official tests &amp; 620 mainnet blocks.
+            Compiles a Rattle subset to Stellar Soroban Wasm with two proof stages, reusable
+            contract proofs (SEP-41 token, 3-contract vault), and offline Linux/macOS packaging.
           </p>
           <span class="cell-meta">IN /ECOSYSTEM →</span>
         </a>
-        <a href="/ecosystem/?category=tools#research-ag-rattle-wasm" class="rule-cell rule-cell-link">
-          <span class="tag tag-warn">[WASM64 / ICP v0.1.0]</span>
-          <h3 style="margin-top:0.45rem;">research-ag/rattle-wasm</h3>
+        <a href="/ecosystem/?category=tools#peabrane-rattle-leetcode" class="rule-cell rule-cell-link">
+          <span class="tag tag-ok">[VERIFIED ALGOS]</span>
+          <h3 style="margin-top:0.45rem;">PeaBrane/rattle-leetcode</h3>
           <p style="font-size:0.9rem; margin:0;">
-            Prebuilt Linux Wasm64 backend for Internet Computer canisters adding canister upgrades,
-            a formally verified Candid library (AnTT proofs), and a prebuilt ICRC-1 ledger.
-          </p>
-          <span class="cell-meta">IN /ECOSYSTEM →</span>
-        </a>
-        <a href="/ecosystem/?category=audits#blood-against-goose-and-rattle-metacortex-study" class="rule-cell rule-cell-link">
-          <span class="tag tag-err">[LANGUAGE STUDY]</span>
-          <h3 style="margin-top:0.45rem;">Blood vs. Goose &amp; Rattle</h3>
-          <p style="font-size:0.9rem; margin:0;">
-            Metacortex compares Anomaly’s Blood (0.21×–1.11× Rust, runtime-only contracts) against
-            Goose and Rattle’s compile-time proofs to x86 (Rattle not timed due to 4–6 h bootstrap).
-          </p>
-          <span class="cell-meta">IN /ECOSYSTEM →</span>
-        </a>
-        <a href="/ecosystem/?category=tools#fatihuzuntas-rattle-anything" class="rule-cell rule-cell-link">
-          <span class="tag tag-warn">[PORTING CLI]</span>
-          <h3 style="margin-top:0.45rem;">fatihuzuntas/rattle-anything</h3>
-          <p style="font-size:0.9rem; margin:0;">
-            Rust CLI for porting pure Python/JSONL functions to Rattle: records &amp; replays
-            inputs, mines candidate contracts, proves accepted specs, and reports what is unproved.
+            All 75 LeetCode 75 study-plan problems (plus 11 extra exercises) proved in Rattle with
+            AnTT contracts, exhaustive small-input tests, and failing mutation variants.
           </p>
           <span class="cell-meta">IN /ECOSYSTEM →</span>
         </a>

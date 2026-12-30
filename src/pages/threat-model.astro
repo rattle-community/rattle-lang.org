@@ -21,7 +21,7 @@ const jsonLd = [
     image: 'https://rattle-lang.org/og.png',
     url: 'https://rattle-lang.org/threat-model/',
     datePublished: '2026-12-18',
-    dateModified: '2026-12-26',
+    dateModified: '2026-12-30',
     author: { '@type': 'Organization', name: 'rattle-community', url: 'https://github.com/rattle-community' },
   },
   {
@@ -61,14 +61,14 @@ const jsonLd = [
   title="Rattle Threat Model: What a Verified Build Actually Proves"
   description="Interactive trust boundary & plain-English digest of anthropics/rattle’s threat model: guarantees, trusted base, stack aborts, known holes, and audits."
   ogType="article"
-  updatedDate="2026-12-26"
+  updatedDate="2026-12-30"
   jsonLd={jsonLd}
 >
   <section class="section section-first page-header">
     <div class="container">
       <div class="man-line">
         <span>RATTLE(1) — THREAT MODEL &amp; AUDITS</span>
-        <span>UPDATED <time datetime="2026-12-26">2026-12-26</time> · UPSTREAM: 78 KB DETAILS</span>
+        <span>UPDATED <time datetime="2026-12-30">2026-12-30</time> · UPSTREAM: 78 KB DETAILS</span>
       </div>
       <h1>What’s proved, what’s trusted, and known holes</h1>
       <p>
@@ -212,8 +212,26 @@ const jsonLd = [
         </div>
         <div class="rule-cell">
           <span class="tag tag-err">[EXTERNAL AUDIT LOG]</span>
-          <h3 style="margin-top:0.4rem;">Community findings (Dec 18–26, 2026)</h3>
+          <h3 style="margin-top:0.4rem;">Community findings (Dec 18–30, 2026)</h3>
           <ul>
+            <li>
+              <strong><a href="https://builder.aws.com/content/3O8dj19m9CjNqcSbEAiPeLqUtZ9/checking-kraken-the-cpu-model-in-awss-doppio-against-anthropics-rattle" target="_blank" rel="noopener noreferrer">AWS Doppio Kraken vs. Rattle <code>x86-model</code> cross-check (Dec 29)</a>:</strong>
+              Independent Lean + EC2 hardware audit (168,320 cases on Intel Xeon Platinum 8488C
+              and AMD EPYC 9R14) cross-checking AWS’s Doppio CPU model against Rattle’s
+              <code>x86-model</code>. Both decoders agreed on all <strong>62,626 instructions</strong>,
+              <strong>102/171</strong> instruction forms were proved in Lean, and no real chip
+              result fell outside both models — surfacing one Intel-profile <code>BSR</code>-of-zero
+              discrepancy where Rattle matched Intel’s manual note on older CPUs (unused by Doppio),
+              while 69/340 memory form/vendor combinations remain undecided.
+            </li>
+            <li>
+              <strong><a href="https://sinapsi.insalata-fresca.ch/rattle-extended-core.html" target="_blank" rel="noopener noreferrer">Sinapsi — 7-toolchain 21-build AI verification study (Dec 28)</a>:</strong>
+              Across 21 AI builds (3 model families × Go, Rust, Blood, Kani, Rattle, Verus, Lean 4)
+              against one frozen 588-line SSH classifier spec, all 21 passed 606,017 functional
+              checks, but 19/21 test/runtime suites missed 1–4 of 16 hard boundary faults (e.g.,
+              uppercase <code>Z</code> in a URL scheme) — whereas 3 exact static proofs
+              (Rattle/Opus and Verus) caught all <strong>16/16</strong>.
+            </li>
             <li>
               <strong><a href="https://github.com/davidfowl/wirelab" target="_blank" rel="noopener noreferrer">davidfowl/wirelab — open-sourced HTTP/1.1 spec completeness &amp; 24-CVE ledger (Dec 26)</a>:</strong>
               Open-sourced C# (.NET 11), Blood, and Rattle HTTP/1.1 servers/clients sharing one
