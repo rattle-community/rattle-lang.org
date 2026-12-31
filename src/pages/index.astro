@@ -12,6 +12,36 @@ const sections = [
     desc: 'Interactive browser contract simulator: try the Tiny Bank self-transfer glitch, u8 overflow, bounds-free Vec::at, and weak specs.',
   },
   {
+    href: '/tutorial/',
+    path: '/tutorial',
+    desc: 'Learn Rattle in 15 minutes: Hello World (#[unconfined]), requires/ensures contracts, #[total], ghost invariants, and Bazel proofs.',
+  },
+  {
+    href: '/cheatsheet/',
+    path: '/cheatsheet',
+    desc: 'Scannable Rattle (.rt) & AnTT (.antt) syntax card, stateless tactics, common proof errors, and known upstream parser bugs.',
+  },
+  {
+    href: '/rattle-vs-rust/',
+    path: '/rattle-vs-rust',
+    desc: 'Dedicated Rattle vs. Rust deep dive: zlib AVX-512 vs. LLVM/libdeflate benchmarks, compile speed, syntax, and migration verdict.',
+  },
+  {
+    href: '/rattle-vs-lean/',
+    path: '/rattle-vs-lean',
+    desc: 'Rattle & AnTT vs. Lean 4, Aeneas/Charon, Verus, Dafny, CompCert, and Kani — type theory, TCB, and one function proved three ways.',
+  },
+  {
+    href: '/install-mac-windows/',
+    path: '/install-mac-windows',
+    desc: 'Install Anthropic’s Rattle (not the R GUI) on macOS Apple Silicon, Windows WSL 2, and non-AVX2 CPUs with exact commands.',
+  },
+  {
+    href: '/github/',
+    path: '/github',
+    desc: 'Official anthropics/rattle GitHub repo tracker, Apache-2.0 vs. MITNC-1.0 license facts, PR #27 context, and active community forks.',
+  },
+  {
     href: '/guide/',
     path: '/guide',
     desc: 'Tour the repo layout, 4-layer dev loop, crate structure, proof ratios, and missing language features.',
@@ -39,7 +69,7 @@ const sections = [
   {
     href: '/compare/',
     path: '/compare',
-    desc: 'Rattle vs. Rust (compile & runtime speed), Verus/Kani, Lean 4, Bend, and CompCert/CakeML — plus creator Q&A.',
+    desc: 'Master comparison hub: Rattle vs. Rust, Verus/Kani, Lean 4, Bend, Blood, and CompCert/CakeML — plus creator Q&A.',
   },
   {
     href: '/glossary/',
@@ -49,7 +79,7 @@ const sections = [
   {
     href: '/ecosystem/',
     path: '/ecosystem',
-    desc: 'Community-maintained index of Rattle projects (rattle-json, ml-with-rattle, rattlesnake), benchmarks, audits, and launch threads. Open to PRs.',
+    desc: 'Community-maintained index of Rattle projects, independent verification audits (AWS Doppio, wirelab, openrattleorg), changelog & RSS/JSON feeds.',
   },
   {
     href: '/about/',
@@ -110,7 +140,7 @@ const jsonLd = [
         name: 'Can I run Rattle on macOS or Windows?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Not natively — only x86-64 Linux with AVX2 is supported. Use our host checker for WSL 2, Modal cloud VM, and Apple Silicon AnTT-only options.',
+          text: 'Not natively — only x86-64 Linux with AVX2 is supported. See our macOS, Windows WSL 2 & non-AVX2 guide (/install-mac-windows/) or run the host checker (/install/).',
         },
       },
       {
@@ -150,11 +180,11 @@ const jsonLd = [
           <div class="cmd-bar">
             <span class="prompt">$</span> git clone {repoStatus.url}
           </div>
-          <div class="btn-row">
-            <a href="/playground/" class="btn btn-primary">Try Playground</a>
-            <a href="/guide/" class="btn btn-ghost">Read Guide</a>
+          <div class="btn-row hero-btn-row">
+            <a href="/playground/" class="btn btn-primary">Playground</a>
+            <a href="/tutorial/" class="btn btn-ghost">Tutorial</a>
             <a href="/install/" class="btn btn-ghost">Host Checker</a>
-            <a href="/compare/" class="btn btn-ghost">Rattle vs. Rust</a>
+            <a href="/rattle-vs-rust/" class="btn btn-ghost">vs. Rust</a>
           </div>
         </div>
 
@@ -254,12 +284,12 @@ const jsonLd = [
           </p>
           <span class="cell-meta">OPEN MENTAL MODEL →</span>
         </a>
-        <a href="/compare/#rattle-vs-rust" class="rule-cell rule-cell-link">
+        <a href="/rattle-vs-rust/" class="rule-cell rule-cell-link">
           <span class="tag tag-warn">[RUST / SYSTEMS DEV]</span>
           <h3 style="margin-top:0.45rem;">Rattle vs. Rust deep dive</h3>
           <p style="font-size:0.9rem; margin:0;">
-            Why debug builds are ~5–7× faster, when compile-time proofs beat LLVM bounds checks,
-            and every feature Rattle is still missing today.
+            Real zlib AVX-512 vs. LLVM/libdeflate benchmarks, compile speed, linear types &amp;
+            contracts, and whether to migrate from Rust.
           </p>
           <span class="cell-meta">COMPARE TOOLCHAINS →</span>
         </a>
@@ -404,7 +434,7 @@ const jsonLd = [
         <h2 class="man-heading">MANUAL INDEX</h2>
         <span>{sections.length} SECTIONS · UPDATED <time datetime={updatedDate}>{updatedDate}</time></span>
       </div>
-      <div class="rule-grid rule-grid-3">
+      <div class="rule-grid manual-grid-4">
         {
           sections.map((s) => (
             <a href={s.href} class="rule-cell rule-cell-link">
@@ -444,9 +474,9 @@ const jsonLd = [
         <div class="rule-cell">
           <h3>Can I run Rattle on macOS or Windows?</h3>
           <p style="font-size:0.9rem; margin:0;">
-            Not natively — only x86-64 Linux with AVX2 is supported. Use
-            <a href="/install/">our host checker</a> for WSL 2, Modal cloud VM, and Apple Silicon
-            AnTT-only options.
+            Not natively — only x86-64 Linux with AVX2 is supported. See our
+            <a href="/install-mac-windows/">macOS, Windows WSL 2 &amp; non-AVX2 guide</a> or run
+            the <a href="/install/">host checker</a>.
           </p>
         </div>
         <div class="rule-cell">
@@ -494,6 +524,14 @@ const jsonLd = [
     margin-bottom: 1.45rem;
   }
 
+  .hero-btn-row {
+    gap: 0.6rem;
+  }
+
+  .hero-btn-row .btn {
+    padding: 0.55rem 0.9rem;
+  }
+
   .hero-right {
     padding: 2.5rem 0 2.5rem 2.5rem;
     display: flex;
@@ -503,7 +541,8 @@ const jsonLd = [
     justify-content: center;
   }
 
-  .stack-grid-4 {
+  .stack-grid-4,
+  .manual-grid-4 {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
@@ -528,13 +567,15 @@ const jsonLd = [
     .hero-right {
       padding: 1.75rem 0 2.25rem;
     }
-    .stack-grid-4 {
+    .stack-grid-4,
+    .manual-grid-4 {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
   @media (max-width: 640px) {
-    .stack-grid-4 {
+    .stack-grid-4,
+    .manual-grid-4 {
       grid-template-columns: 1fr;
     }
   }

@@ -188,9 +188,12 @@ const jsonLd = [
         >
           Edit ecosystem.json via PR ↗
         </a>
+        <a href="/rss.xml" class="btn btn-ghost">RSS Feed</a>
+        <a href="/ecosystem.json" class="btn btn-ghost">JSON Feed</a>
       </div>
     </div>
   </section>
+
 
   <section class="section">
     <div class="container">
@@ -255,9 +258,79 @@ const jsonLd = [
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="independent-verification-audits">
     <div class="container">
-      <h2>This week in Rattle</h2>
+      <div class="man-line">
+        <h2 class="man-heading">AUDITS &amp; CROSS-CHECKS</h2>
+        <span>SELECTED SPOTLIGHTS</span>
+      </div>
+      <p class="section-lead">
+        Summaries of notable CPU-model cross-checks, verification ledgers, and community forks
+        across the Rattle ecosystem.
+      </p>
+      <div class="rule-grid rule-grid-2">
+        <article class="rule-cell" id="audit-aws-doppio">
+          <span class="tag tag-err">[CPU MODEL CROSS-CHECK]</span>
+          <h3 style="margin-top:0.4rem;">AWS Doppio (Kraken) vs. Rattle <code>x86-model</code></h3>
+          <p style="font-size:0.9rem; margin:0;">
+            Independent cross-check (<a href="https://github.com/Vivek0712/x86-crosscheck" target="_blank" rel="noopener noreferrer"><code>Vivek0712/x86-crosscheck</code> ↗</a>,
+            Dec 29) tested AWS Doppio’s Kraken x86-64 model against Rattle’s <code>x86-model</code>
+            on EC2 Intel Xeon 8488C and AMD EPYC 9R14: decoders agreed on all <strong>62,626</strong>
+            instructions in Doppio, <strong>168,320</strong> hardware test cases × 2 CPUs
+            (<strong>336,640</strong> runs) yielded <strong>0</strong> chip results outside both
+            models, and 1 edge-case divergence surfaced on <code>bsrl</code> of zero (guarded
+            non-zero at all 4 Doppio call sites).
+          </p>
+        </article>
+
+        <article class="rule-cell" id="audit-wirelab">
+          <span class="tag tag-ok">[HTTP/1.1 VERIFICATION LEDGER]</span>
+          <h3 style="margin-top:0.4rem;"><code>davidfowl/wirelab</code>: 24-CVE HTTP/1.1 Ledger</h3>
+          <p style="font-size:0.9rem; margin:0;">
+            David Fowler’s multi-language HTTP/1.1 lab (<a href="https://github.com/davidfowl/wirelab" target="_blank" rel="noopener noreferrer"><code>davidfowl/wirelab</code> ↗</a>)
+            implements one shared spec across C# (.NET 11), Blood, Rattle, and C17. Its 24-CVE
+            verification ledger links <strong>22</strong> CVEs to Lean property/regression checks,
+            <strong>11</strong> to native Rattle component proofs, <strong>7</strong> to TLA+
+            models, and <strong>0</strong> end-to-end prevention proofs — making proof scope
+            explicit rather than marketing it as complete.
+          </p>
+        </article>
+
+        <article class="rule-cell" id="audit-openrattle">
+          <span class="tag tag-warn">[COMMUNITY FORK]</span>
+          <h3 style="margin-top:0.4rem;"><code>openrattleorg/rattle</code>: Fork Feature Tracker</h3>
+          <p style="font-size:0.9rem; margin:0;">
+            The largest unaffiliated Apache-2.0 fork (<a href="https://openrattle.org/" target="_blank" rel="noopener noreferrer"><code>openrattleorg/rattle</code> ↗</a>;
+            5,750+ commits ahead of upstream, 97+ contributors) adds CI and native Apple Silicon /
+            ARM64 builds for AnTT. Its public tracker counts <strong>348/543</strong> features,
+            explicitly noting that most newly added features are <em>tested rather than yet proved</em>
+            down to machine code.
+          </p>
+        </article>
+
+        <article class="rule-cell" id="audit-cascabel-arm64">
+          <span class="tag tag-ok">[WEB FRAMEWORK &amp; ARM64 PORTS]</span>
+          <h3 style="margin-top:0.4rem;"><code>cascabel</code> &amp; <code>parasxos/rattle-arm64</code></h3>
+          <p style="font-size:0.9rem; margin:0;">
+            <a href="https://cascabel.dev/" target="_blank" rel="noopener noreferrer"><code>cascabel</code> ↗</a>
+            v0.2.2 proves <strong>109/121</strong> Bazel targets (<code>core/</code>,
+            <code>ws/</code>, <code>authz/</code>, <code>json/</code>, <code>concurrency/</code>
+            with <strong>0 axioms</strong>; 2 SQLite binaries carry 26 foreign assumptions).
+            Meanwhile, <a href="https://github.com/parasxos/rattle-arm64" target="_blank" rel="noopener noreferrer"><code>parasxos/rattle-arm64</code> ↗</a>
+            v0.4.0 brings native Apple Silicon compilation via Homebrew (checking MIR by default,
+            while warning Mac binaries are outside upstream’s x86-64 Linux executable proofs).
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="changelog">
+    <div class="container">
+      <div class="man-line">
+        <h2 class="man-heading">WEEKLY RATTLE CHANGELOG</h2>
+        <span><a href="/rss.xml">RSS 2.0</a> · <a href="/ecosystem.json">JSON</a></span>
+      </div>
       <div class="table-wrap">
         <table class="tbl">
           <thead>

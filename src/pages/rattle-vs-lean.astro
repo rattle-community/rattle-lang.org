@@ -1,0 +1,321 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Term from '../components/Term.astro';
+
+const pageUrl = new URL('/rattle-vs-lean/', Astro.site).href;
+const homeUrl = new URL('/', Astro.site).href;
+const compareUrl = new URL('/compare/', Astro.site).href;
+const ogUrl = new URL('/og.png', Astro.site).href;
+const updatedDate = '2026-12-30';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: homeUrl },
+      { '@type': 'ListItem', position: 2, name: 'Compare', item: compareUrl },
+      { '@type': 'ListItem', position: 3, name: 'Rattle & AnTT vs. Lean 4', item: pageUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: 'Rattle & AnTT vs. Lean 4, Verus & Aeneas Compared',
+    description:
+      'Compare Rattle & AnTT vs. Lean 4, Aeneas, Verus, Dafny, CompCert, and Kani: cubical type theory, x86-64 proofs, TCB limits, and code examples.',
+    image: ogUrl,
+    url: pageUrl,
+    datePublished: updatedDate,
+    dateModified: updatedDate,
+    author: { '@type': 'Organization', name: 'rattle-community', url: 'https://github.com/rattle-community' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'Is AnTT based on Lean 4?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'No. AnTT is an independent proof assistant written in Rust using predicative Cartesian cubical type theory (inspired by Cubical Agda and cooltt), whereas Lean 4 uses a variant of the Calculus of Inductive Constructions. Anthropic translated most of Lean’s Mathlib into AnTT and wrote Rattle’s executable x86-64/Linux model in both Lean and AnTT.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'How does Aeneas (Rust to Lean 4) compare to Rattle?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Charon and Aeneas extract safe Rust code into pure Lean 4 functions so you can keep Cargo and Rust’s mature ecosystem while verifying functional properties (e.g., Microsoft SymCrypt’s 237 KLOC Lean proofs over 16.7 KLOC Rust), trusting rustc and LLVM for code generation. Rattle proves properties down to x86-64 Linux ELF bytes via its verified O3 backend, but requires writing Rattle instead of production Rust and currently has an unaudited research-preview TCB.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'When should I pick Lean 4, Verus, Kani, or Rattle?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Pick Lean 4 for mathematics, protocol specs, or Rust-to-Lean extraction via Aeneas (especially cryptography). Pick Verus for production deductive verification of existing Rust crates, or Kani (CBMC) for push-button bounded model checking of unsafe Rust. Pick Rattle strictly as a research testbed for end-to-end MIR-to-x86-64 verified compilation and parallel AnTT proof checking.',
+        },
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Rattle & AnTT vs. Lean 4, Verus & Aeneas Compared"
+  description="Compare Rattle & AnTT vs. Lean 4, Aeneas, Verus, Dafny, CompCert, and Kani: cubical type theory, x86-64 proofs, TCB limits, and code examples."
+  ogType="article"
+  updatedDate={updatedDate}
+  jsonLd={jsonLd}
+>
+  <section class="section section-first page-header">
+    <div class="container">
+      <div class="man-line">
+        <span>RATTLE(1) — RATTLE &amp; ANTT VS. LEAN 4</span>
+        <span>LEAN 4 · AENEAS · VERUS · DAFNY · KANI · UPDATED <time datetime={updatedDate}>{updatedDate}</time></span>
+      </div>
+      <h1>Rattle &amp; AnTT vs. Lean 4, Aeneas, Verus &amp; Dafny</h1>
+      <p>
+        Rattle’s proof assistant <strong>AnTT</strong> is not a fork of Lean 4 — it is a separate
+        Rust-implemented <Term id="cubical-type-theory">Cartesian cubical type theory</Term> prover
+        built specifically for parallel checking and end-to-end systems verification down to x86-64
+        Linux bytes. Here is how Rattle + AnTT stack up against Lean 4, Aeneas/Charon, Verus,
+        Dafny, CompCert, and Kani.
+      </p>
+      <div class="btn-row">
+        <a href="/compare/" class="btn btn-ghost">← All Comparisons Hub</a>
+        <a href="/rattle-vs-rust/" class="btn btn-ghost">Rattle vs. Rust Benchmarks →</a>
+        <a href="/cheatsheet/" class="btn btn-primary">AnTT Syntax Cheat Sheet →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="antt-vs-lean">
+    <div class="container">
+      <div class="man-line">
+        <h2 class="man-heading">ANTT VS. LEAN 4: TYPE THEORY &amp; PROOF ENGINE</h2>
+        <span>CUBICAL VS. CIC · STATELESS TACTICS · TWO KERNELS</span>
+      </div>
+      <p class="section-lead">
+        Lean 4 is still inside the <code>anthropics/rattle</code> repository — Rattle’s executable
+        <code>x86-model</code> boots 4-core Linux in Lean, and AnTT’s slow kernel was translated
+        to Lean via Aeneas. Yet AnTT makes sharply different design choices for AI-generated proofs:
+      </p>
+      <div class="table-wrap">
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Dimension</th>
+              <th>AnTT (Rattle’s Prover)</th>
+              <th>Lean 4</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono-key">Logical foundation</td>
+              <td>Predicative <Term id="cubical-type-theory">Cartesian cubical type theory</Term> (inspired by Cubical Agda &amp; <code>cooltt</code>); path equality <code>x ≡ y</code>, native <Term id="univalence">funext &amp; univalence</Term></td>
+              <td>Calculus of Inductive Constructions (CIC) variant; propositional equality (<code>Eq</code>); <code>propext</code> &amp; <code>Quot.sound</code></td>
+            </tr>
+            <tr>
+              <td class="mono-key">Tactic model</td>
+              <td><strong>Stateless terms</strong> inside a bidirectional type checker (<code>rw</code>, <code>simp</code>, <code>omega</code>, <code>cc</code>, <code>grind</code>) — no mutable goal state</td>
+              <td>Interactive <code>by</code> tactic blocks with mutable goal state (<code>rw</code>, <code>simp</code>, <code>omega</code>, <code>bv_decide</code>, <code>aesop</code>)</td>
+            </tr>
+            <tr>
+              <td class="mono-key">Unfolding &amp; caching</td>
+              <td>Opaque by default (<Term id="controlled-unfolding">Gratzer controlled unfolding</Term> via <code>unfolding f g</code> / <code>abbrev</code>); declaration-level parallel caching</td>
+              <td>Definitions transparent by default unless marked <code>opaque</code> or <code>@[irreducible]</code></td>
+            </tr>
+            <tr>
+              <td class="mono-key">Implementation &amp; kernels</td>
+              <td>Written in Rust (arena-allocated <code>u32</code> DAGs, no GC pauses). Two kernels: fast (<code>kernels/judge</code>) and slow/recheck (<code>kernels/proved</code> via <code>antt-core</code>)</td>
+              <td>Self-hosted + C++ runtime; ~7K LoC kernel with mature independent external checkers (<code>lean4checker</code>, <code>nanoda</code>)</td>
+            </tr>
+            <tr>
+              <td class="mono-key">Math &amp; scale</td>
+              <td>Translated 230,852/230,940 Mathlib theorems (checks in ~6 min cold on 16 cores, preliminary); research preview with no line-by-line human kernel audit</td>
+              <td>Canonical Mathlib home, huge academic &amp; industry community, production-grade tooling and LSP</td>
+            </tr>
+            <tr>
+              <td class="mono-key">Verification target</td>
+              <td>Inline Rattle contracts proved from <Term id="mir">MIR</Term> down to <strong>x86-64 Linux ELF bytes</strong></td>
+              <td>Math theorems, executable Lean specs, or safe Rust extracted via <strong>Charon + Aeneas</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="matrix">
+    <div class="container">
+      <div class="man-line">
+        <h2 class="man-heading">VERIFICATION STACK MATRIX</h2>
+        <span>RATTLE · LEAN 4 · AENEAS · VERUS · DAFNY · COMPCERT · KANI</span>
+      </div>
+      <div class="table-wrap">
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Tool</th>
+              <th>Proof Engine</th>
+              <th>What Gets Proved</th>
+              <th>Trusted Computing Base (<Term id="tcb">TCB</Term>)</th>
+              <th>Best Fit Today</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono-key">Rattle + AnTT</td>
+              <td>Cubical type theory (AnTT; no SMT in TCB)</td>
+              <td>MIR + <code>unsafe</code> + inline AVX-512 → <strong>x86-64 Linux ELF bytes</strong></td>
+              <td>Unverified surface frontend (~40 audit bugs), fast AnTT kernel &amp; cache, <code>x86-model</code>, musl, FFI axioms</td>
+              <td>Research on end-to-end verified systems &amp; AI-generated proof suites</td>
+            </tr>
+            <tr>
+              <td class="mono-key">Lean 4</td>
+              <td>Dependent type theory (CIC + Mathlib)</td>
+              <td>Mathematical theorems &amp; pure functional specs</td>
+              <td>~7K LoC Lean kernel (+ any native axioms for <code>bv_decide</code>)</td>
+              <td>Mathematics, protocol specifications, verified interpreters</td>
+            </tr>
+            <tr>
+              <td class="mono-key">Aeneas + Lean 4</td>
+              <td>Charon MIR → LLBC → Lean 4 functional model</td>
+              <td>Safe Rust source semantics (e.g., Microsoft SymCrypt: 237 KLOC proofs over 16.7 KLOC Rust)</td>
+              <td>Lean 4 kernel + Charon/Aeneas translation fidelity + <code>rustc</code>/LLVM codegen</td>
+              <td>High-assurance safe Rust cryptography (ML-KEM, SHA-3)</td>
+            </tr>
+            <tr>
+              <td class="mono-key">Verus</td>
+              <td>Auto-active deductive verifier (<Term id="smt-solver">Z3 SMT</Term>)</td>
+              <td>Ordinary Rust source + <code>verus!</code> specs &amp; functional correctness</td>
+              <td>Verus verifier, Z3 SMT solver, <code>rustc</code> &amp; LLVM</td>
+              <td>Production verified Rust crates (used at AWS / systems teams)</td>
+            </tr>
+            <tr>
+              <td class="mono-key">Dafny</td>
+              <td>Auto-active verifier (Boogie / Z3 SMT)</td>
+              <td>Dafny source compiled to C#, Go, JS, Java, or Python</td>
+              <td>Dafny verifier, Z3, target-language compiler &amp; runtime</td>
+              <td>Greenfield verified algorithms &amp; teaching formal methods</td>
+            </tr>
+            <tr>
+              <td class="mono-key">CompCert</td>
+              <td>Rocq / Coq (CIC)</td>
+              <td>Semantics preservation from CompCert C AST → assembly</td>
+              <td>Rocq kernel, unverified C preprocessor/parser, assembler/linker</td>
+              <td>Safety-critical embedded C compilation (aerospace, avionics)</td>
+            </tr>
+            <tr>
+              <td class="mono-key">Kani (CBMC)</td>
+              <td>Bounded model checking (CBMC SAT/SMT)</td>
+              <td>Panic-freedom, overflow, UB &amp; assertions up to unwinding bound</td>
+              <td>Kani + CBMC model checker + Rust semantics encoding</td>
+              <td>Push-button bug finding for existing safe &amp; <code>unsafe</code> Rust</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="one-function">
+    <div class="container">
+      <div class="man-line">
+        <h2 class="man-heading">ONE FUNCTION PROVED THREE WAYS</h2>
+        <span>RATTLE · VERUS · LEAN 4</span>
+      </div>
+      <p class="section-lead">
+        Compare how each tool proves the exact same overflow-free 8-bit <code>midpoint</code>
+        helper: inline executable contracts in Rattle and Verus versus a pure function plus
+        standalone <code>theorem</code> in Lean 4. (In AnTT, <code>×</code> is product type /
+        logical conjunction, and <code>≤</code> replaces <code>&lt;=</code>.)
+      </p>
+
+      <div class="term-grid term-grid-2">
+        <div class="term-box">
+          <div class="term-bar"><span>Rattle (.rt + AnTT)</span><span>overflow-free · proved to ELF</span></div>
+          <pre><code>#[total]
+pub fn midpoint(lo: u8, hi: u8) -&gt; u8
+    requires {'{'} lo ≤ hi {'}'}
+    ensures  {'{'} (lo ≤ result) × (result ≤ hi) {'}'}
+{'{'}
+    lo + (hi - lo) / 2
+{'}'}</code></pre>
+        </div>
+
+        <div class="term-box">
+          <div class="term-bar"><span>Verus (Rust + Z3 SMT)</span><span>mathematical int specs</span></div>
+          <pre><code>verus! {'{'}
+fn midpoint(lo: u8, hi: u8) -&gt; (mid: u8)
+    requires lo &lt;= hi,
+    ensures
+        lo &lt;= mid &amp;&amp; mid &lt;= hi,
+        mid as int == (lo as int + hi as int) / 2,
+{'{'}
+    lo + (hi - lo) / 2
+{'}'}
+{'}'}</code></pre>
+        </div>
+
+        <div class="term-box" style="grid-column: 1 / -1;">
+          <div class="term-bar"><span>Lean 4 (BitVec 8)</span><span>standalone theorem + bv_decide</span></div>
+          <pre><code>def midSafe (lo hi : BitVec 8) : BitVec 8 :=
+  lo + (hi - lo) / 2
+
+theorem midSafe_in_range (lo hi : BitVec 8) (h : lo ≤ hi) :
+    lo ≤ midSafe lo hi ∧ midSafe lo hi ≤ hi := by
+  unfold midSafe
+  bv_decide</code></pre>
+        </div>
+      </div>
+
+      <div class="callout" style="margin-top:1.25rem; margin-bottom:0;">
+        <div class="callout-title">[CRYPTOGRAPHY NOTE] Constant-time &amp; side channels</div>
+        <p>
+          Rattle cannot yet prove constant-time execution or absence of timing side channels, and
+          its research-preview TCB is unaudited. For production verified Rust cryptography today,
+          extracting safe Rust to <strong>Lean 4 via Charon + Aeneas</strong> (as used in
+          Microsoft SymCrypt and FIPS 203 ML-KEM proofs) or verifying with <strong>Verus</strong>
+          is the practical path.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="which-tool">
+    <div class="container">
+      <div class="man-line">
+        <h2 class="man-heading">WHICH TOOL SHOULD YOU PICK?</h2>
+        <span>PRACTICAL DECISION GUIDE</span>
+      </div>
+      <div class="rule-grid rule-grid-2">
+        <div class="rule-cell">
+          <span class="tag tag-ok">[PICK LEAN 4 OR AENEAS]</span>
+          <h3 style="margin-top:0.4rem;">Math, protocols &amp; Rust crypto extraction</h3>
+          <p style="margin:0;">
+            Choose Lean 4 when you want a mature, audited kernel, Mathlib, independent checkers,
+            or verified safe-Rust extraction via Charon/Aeneas while shipping with Cargo and LLVM.
+          </p>
+        </div>
+        <div class="rule-cell">
+          <span class="tag tag-ok">[PICK VERUS OR KANI]</span>
+          <h3 style="margin-top:0.4rem;">Shipping verified Rust in production</h3>
+          <p style="margin:0;">
+            Choose Verus for full functional correctness proofs over existing Rust crates with fast
+            SMT feedback, or Kani (CBMC) for push-button bounded verification of <code>unsafe</code>
+            invariants without writing manual proofs.
+          </p>
+        </div>
+      </div>
+      <div class="btn-row" style="margin-top:1.25rem;">
+        <a href="/rattle-vs-rust/" class="btn btn-ghost">← Rattle vs. Rust Benchmarks</a>
+        <a href="/threat-model/" class="btn btn-ghost">Inspect Rattle’s TCB &amp; Threat Model →</a>
+        <a href="/cheatsheet/" class="btn btn-primary">AnTT Syntax &amp; Proof Errors →</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

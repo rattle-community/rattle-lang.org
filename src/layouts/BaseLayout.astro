@@ -31,14 +31,14 @@ const modifiedDate = updatedDate ?? '2026-12-23';
 
 const navItems = [
   { href: '/playground/', label: '/play' },
+  { href: '/tutorial/', label: '/tutorial' },
+  { href: '/cheatsheet/', label: '/cheatsheet' },
   { href: '/guide/', label: '/guide' },
   { href: '/install/', label: '/install' },
-  { href: '/agent-skills/', label: '/skills' },
-  { href: '/walkthroughs/', label: '/walkthroughs' },
-  { href: '/threat-model/', label: '/threat-model' },
   { href: '/compare/', label: '/compare' },
-  { href: '/glossary/', label: '/glossary' },
+  { href: '/threat-model/', label: '/threat-model' },
   { href: '/ecosystem/', label: '/ecosystem' },
+  { href: '/github/', label: '/github' },
 ];
 ---
 
@@ -58,6 +58,7 @@ const navItems = [
     )}
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="alternate" type="application/rss+xml" title="rattle-lang.org Ecosystem &amp; Changelog RSS" href="/rss.xml" />
 
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="rattle-lang.org" />
@@ -156,16 +157,27 @@ const navItems = [
       </div>
 
       <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation">
-        {
-          navItems.map((item) => (
-            <a href={item.href} aria-current={currentPath === item.href ? 'page' : undefined}>
-              {item.label}
-            </a>
-          ))
-        }
-        <a href="/about/" aria-current={currentPath === '/about/' ? 'page' : undefined}>
-          /about
-        </a>
+        <p class="mobile-nav-heading">Learn &amp; Compare</p>
+        <a href="/playground/" aria-current={currentPath === '/playground/' ? 'page' : undefined}>/playground</a>
+        <a href="/tutorial/" aria-current={currentPath === '/tutorial/' ? 'page' : undefined}>/tutorial</a>
+        <a href="/cheatsheet/" aria-current={currentPath === '/cheatsheet/' ? 'page' : undefined}>/cheatsheet</a>
+        <a href="/guide/" aria-current={currentPath === '/guide/' ? 'page' : undefined}>/guide</a>
+        <a href="/install/" aria-current={currentPath === '/install/' ? 'page' : undefined}>/install</a>
+        <a href="/install-mac-windows/" aria-current={currentPath === '/install-mac-windows/' ? 'page' : undefined}>/install-mac-windows</a>
+        <a href="/rattle-vs-rust/" aria-current={currentPath === '/rattle-vs-rust/' ? 'page' : undefined}>/rattle-vs-rust</a>
+        <a href="/rattle-vs-lean/" aria-current={currentPath === '/rattle-vs-lean/' ? 'page' : undefined}>/rattle-vs-lean</a>
+        <a href="/compare/" aria-current={currentPath === '/compare/' ? 'page' : undefined}>/compare</a>
+
+        <p class="mobile-nav-heading">Reference &amp; Community</p>
+        <a href="/walkthroughs/" aria-current={currentPath === '/walkthroughs/' ? 'page' : undefined}>/walkthroughs</a>
+        <a href="/threat-model/" aria-current={currentPath === '/threat-model/' ? 'page' : undefined}>/threat-model</a>
+        <a href="/agent-skills/" aria-current={currentPath === '/agent-skills/' ? 'page' : undefined}>/agent-skills</a>
+        <a href="/glossary/" aria-current={currentPath === '/glossary/' ? 'page' : undefined}>/glossary</a>
+        <a href="/ecosystem/" aria-current={currentPath === '/ecosystem/' ? 'page' : undefined}>/ecosystem</a>
+        <a href="/github/" aria-current={currentPath === '/github/' ? 'page' : undefined}>/github</a>
+        <a href="/about/" aria-current={currentPath === '/about/' ? 'page' : undefined}>/about</a>
+
+        <p class="mobile-nav-heading">External</p>
         <a href="https://github.com/rattle-community" target="_blank" rel="noopener noreferrer">
           github.com/rattle-community ↗
         </a>
@@ -193,18 +205,30 @@ const navItems = [
             </p>
           </div>
           <div class="footer-col">
-            <p class="footer-heading">Manual</p>
+            <p class="footer-heading">Learn &amp; Compare</p>
             <ul class="footer-links">
               <li><a href="/playground/">/playground</a></li>
+              <li><a href="/tutorial/">/tutorial</a></li>
+              <li><a href="/cheatsheet/">/cheatsheet</a></li>
               <li><a href="/guide/">/guide</a></li>
               <li><a href="/install/">/install</a></li>
-              <li><a href="/agent-skills/">/agent-skills</a></li>
+              <li><a href="/install-mac-windows/">/install-mac-windows</a></li>
+              <li><a href="/rattle-vs-rust/">/rattle-vs-rust</a></li>
+              <li><a href="/rattle-vs-lean/">/rattle-vs-lean</a></li>
+              <li><a href="/compare/">/compare</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <p class="footer-heading">Reference &amp; Community</p>
+            <ul class="footer-links">
               <li><a href="/walkthroughs/">/walkthroughs</a></li>
               <li><a href="/threat-model/">/threat-model</a></li>
-              <li><a href="/compare/">/compare</a></li>
+              <li><a href="/agent-skills/">/agent-skills</a></li>
               <li><a href="/glossary/">/glossary</a></li>
               <li><a href="/ecosystem/">/ecosystem</a></li>
+              <li><a href="/github/">/github</a></li>
               <li><a href="/about/">/about</a></li>
+              <li><a href="/rss.xml">/rss.xml</a> · <a href="/ecosystem.json">/ecosystem.json</a></li>
             </ul>
           </div>
           <div class="footer-col">

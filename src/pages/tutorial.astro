@@ -1,0 +1,334 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const pageUrl = new URL('/tutorial/', Astro.site).href;
+const homeUrl = new URL('/', Astro.site).href;
+const ogUrl = new URL('/og.png', Astro.site).href;
+const updatedDate = '2026-12-30';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: homeUrl },
+      { '@type': 'ListItem', position: 2, name: 'Learn Rattle Tutorial', item: pageUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: 'Learn Rattle in 15 Minutes: Tutorial & Code Examples',
+    description:
+      'Beginner Rattle programming tutorial: Hello World (#[unconfined]), requires/ensures contracts, #[total], ghost invariants, and Bazel proofs.',
+    image: ogUrl,
+    url: pageUrl,
+    datePublished: updatedDate,
+    dateModified: updatedDate,
+    author: { '@type': 'Organization', name: 'rattle-community', url: 'https://github.com/rattle-community' },
+  },
+];
+---
+
+<BaseLayout
+  title="Learn Rattle in 15 Minutes: Tutorial & Code Examples"
+  description="Beginner Rattle programming tutorial: Hello World (#[unconfined]), requires/ensures contracts, #[total], ghost invariants, and Bazel proofs."
+  ogType="article"
+  updatedDate={updatedDate}
+  jsonLd={jsonLd}
+>
+  <section class="section section-first page-header">
+    <div class="container">
+      <div class="man-line">
+        <span>RATTLE(1) — BEGINNER TUTORIAL</span>
+        <span>HELLO WORLD TO BAZEL PROOFS · UPDATED <time datetime={updatedDate}>{updatedDate}</time></span>
+      </div>
+      <h1>Learn Rattle in 15 Minutes</h1>
+      <p>
+        New to Anthropic’s Rattle programming language? This hands-on tutorial walks you from
+        Hello World through <code>requires</code>/<code>ensures</code> contracts,
+        <code>#[total]</code>, <code>ghost</code> invariants, and your first Bazel proof loop —
+        no type-theory background required.
+      </p>
+      <div class="callout" style="margin:1rem 0 1.25rem;">
+        <div class="callout-title">[PREREQUISITE] Reading vs. compiling locally</div>
+        <p>
+          You can read Steps 1–4 and test contract ideas from any OS in the
+          <a href="/playground/">browser playground</a>. Running Step 5’s local
+          <code>bazel build //:hello</code> requires a bootstrapped <strong>x86-64 Linux + AVX2</strong>
+          machine (4–6 h setup; Mac/Windows users see <a href="/install-mac-windows/">/install-mac-windows</a>).
+        </p>
+      </div>
+      <div class="btn-row">
+        <a href="/playground/" class="btn btn-primary">Try in Browser Playground</a>
+        <a href="/cheatsheet/" class="btn btn-ghost">Syntax &amp; Proof Error Cheat Sheet →</a>
+        <a href="/install-mac-windows/" class="btn btn-ghost">Install Guide (Linux/Mac/WSL) →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="step-1-hello">
+    <div class="container">
+      <div class="man-line">
+        <h2 class="man-heading">STEP 1 · HELLO WORLD &amp; #[UNCONFINED]</h2>
+        <span>IO EFFECTS · EXIT CODE U8</span>
+      </div>
+      <p class="section-lead">
+        In Rattle, functions cannot perform I/O by default — because syscalls can block or fail.
+        A <code>main</code> function that calls <code>println!</code> must return a <code>u8</code>
+        exit code and carry the <code>#[unconfined]</code> attribute:
+      </p>
+      <div class="term-box" style="margin-bottom:1rem;">
+        <div class="term-bar"><span>src/main.rt</span><span>minimal printing program</span></div>
+        <pre><code>#[unconfined]
+fn main() -&gt; u8 {'{'}
+    println!("hello from rattle");
+    0
+{'}'}</code></pre>
+      </div>
+      <p style="font-size:0.9rem; margin:0;">
+        <strong>Common first error:</strong> If you omit <code>#[unconfined]</code>, the compiler
+        rejects <code>println!</code> with: <em>“the function around this uses
+        <code>std::fmt::printing::output::impl-Arguments::begin</code>, which may do any IO ...
+        mark the function <code>#[unconfined]</code>.”</em>
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="step-2-contracts">
+    <div class="container">
+      <div class="man-line">
+        <h2 class="man-heading">STEP 2 · REQUIRES &amp; ENSURES CONTRACTS</h2>
+        <span>ZERO-COST PRECONDITIONS · .NOW / .OLD / .NEW</span>
+      </div>
+      <p class="section-lead">
+        Contract clauses sit between a function’s signature and body. Code inside
+        <code>{'{ ... }'}</code> is written in <strong>AnTT</strong> and never runs at runtime:
+        <code>requires</code> pushes a compile-time proof obligation onto every caller, while
+        <code>ensures</code> states what holds about <code>result</code> when the function returns.
+      </p>
+      <div class="term-grid term-grid-2" style="margin-bottom:1rem;">
+        <div class="term-box">
+          <div class="term-bar"><span>Shared reference (&amp;T)</span><span>use x.now</span></div>
+          <pre><code>// Inside Vec&lt;T&gt;, `self.buffer` is a raw allocation.
+// Rattle lifts `unsafe` into a proof obligation.
+#[total]
+pub fn at(&amp;self, index: usize) -&gt; &amp;T
+    requires {'{'} index &lt; length self.now {'}'}
+    ensures  {'{'} specs.IsAt self.now index result.now {'}'}
+{'{'}
+    unsafe {'{'} &amp;*self.buffer.as_ptr().add(index) {'}'}
+{'}'}</code></pre>
+        </div>
+
+        <div class="term-box">
+          <div class="term-bar"><span>Mutable reference (&amp;mut T)</span><span>use x.old and x.new</span></div>
+          <pre><code>pub fn push(&amp;mut self, value: T)
+    ensures {'{'} self.new ≡ self.old ++ [ value ] {'}'}
+{'{'}
+    // ... grow buffer if needed and write value
+{'}'}</code></pre>
+        </div>
+      </div>
+      <p style="font-size:0.9rem; margin:0;">
+        <strong>Watch arithmetic &amp; linear types:</strong> In plain Rattle, every
+        <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code>, shift, and
+        slice index generates a compile-time proof obligation (no silent wrapping). Structs are
+        also <strong>linear by default</strong> — add <code>#[derive(Drop)]</code> if you want
+        Rust-style automatic dropping.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="step-3-totality">
+    <div class="container">
+      <div class="man-line">
+        <h2 class="man-heading">STEP 3 · #[TOTAL], #[NEVER_PANICS] &amp; RUST DIALECT</h2>
+        <span>EFFECT LADDER</span>
+      </div>
+      <p class="section-lead">
+        Rattle lets you choose how strong a function’s guarantee is using attributes — or start
+        from ordinary Rust syntax with <code>#![dialect(Rust)]</code>:
+      </p>
+      <div class="table-wrap">
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Attribute</th>
+              <th>What Rattle Proves</th>
+              <th>When to Use</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono-key">(no attribute)</td>
+              <td>No undefined behavior, no hidden I/O; may panic or diverge</td>
+              <td>Internal helpers that don’t need termination proofs</td>
+            </tr>
+            <tr>
+              <td class="mono-key">#[never_panics]</td>
+              <td>No UB, no hidden I/O, and never panics</td>
+              <td>Parsers or loops that must never abort on bad input</td>
+            </tr>
+            <tr>
+              <td class="mono-key">#[total]</td>
+              <td>No UB, never panics, and <strong>terminates</strong> (forbids I/O)</td>
+              <td>Pure algorithms, crypto, codecs (set crate-wide via <code>#![total]</code>; opt out with <code>#[partial]</code>)</td>
+            </tr>
+            <tr>
+              <td class="mono-key">#[unconfined]</td>
+              <td>No UB, but may exit and perform arbitrary I/O</td>
+              <td><code>main()</code>, CLI wrappers, file/network I/O</td>
+            </tr>
+            <tr>
+              <td class="mono-key">#![dialect(Rust)]</td>
+              <td>Memory safety only (checked runtime panics on overflow/bounds; no contracts or <code>ghost</code>)</td>
+              <td>Porting existing <code>.rs</code> files before adding specs</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="step-4-ghost">
+    <div class="container">
+      <div class="man-line">
+        <h2 class="man-heading">STEP 4 · GHOST CODE &amp; TYPE INVARIANTS</h2>
+        <span>ZERO RUNTIME BYTES · MODEL TRAIT</span>
+      </div>
+      <p class="section-lead">
+        <code>ghost</code> fields and trait items exist solely for the AnTT proof checker and emit
+        <strong>zero bytes</strong> in the compiled binary. Pair them with <code>Model</code> to
+        map a runtime struct to its mathematical value:
+      </p>
+      <div class="term-box" style="margin-bottom:1rem;">
+        <div class="term-bar"><span>src/even.rt</span><span>ghost invariant + Model</span></div>
+        <pre><code>use std::marker::Model;
+
+#[derive(Drop)]
+pub struct Even {'{'}
+    n: u8,
+    ghost even: {'{'} n % 2 ≡ 0 {'}'},
+{'}'}
+
+impl Model for Even {'{'}
+    ghost Value = {'{'} ℕ {'}'};
+    ghost Even  = {'{'} λ n. n {'}'};
+{'}'}
+
+impl Even {'{'}
+    #[total]
+    pub fn new() -&gt; Even
+        ensures {'{'} result ≡ 0 {'}'}
+    {'{'}
+        Even {'{'} n: 0 {'}'} // ghost `even` is checked at compile time
+    {'}'}
+{'}'}</code></pre>
+      </div>
+      <p style="font-size:0.9rem; margin:0;">
+        In <code>impl Model for Even</code>, the associated ghost function matches the struct name
+        and maps it to its mathematical value in <code>ℕ</code>. Ghost fields are omitted from
+        struct literals when the compiler can prove them automatically, or supplied via
+        <code>prove! {'{ ... }'}</code> to split a stuck goal. (Note: in-body
+        <code>ghost x: {'{ ℕ }'} = {'{ 1 }'};</code> hits upstream parser bug
+        <a href="/cheatsheet/#parser-bugs">#93</a> — use struct/trait ghost members or
+        <code>ghost {'{ from a use b }'};</code> instead.)
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="step-5-bazel">
+    <div class="container">
+      <div class="man-line">
+        <h2 class="man-heading">STEP 5 · CRATE LAYOUT &amp; BAZEL BUILD LOOP</h2>
+        <span>SPECS/ · PROOFS/ · .DEV INCREMENTAL CHECK</span>
+      </div>
+      <p class="section-lead">
+        Rattle crates are Bazel targets organized so humans only need to audit
+        <code>specs/</code> and <code>lemmas/</code> — <code>specs/</code> cannot import
+        <code>proofs/</code>, preventing proof scripts from weakening your specification.
+      </p>
+
+      <div class="term-grid term-grid-2" style="margin-bottom:1rem;">
+        <div class="term-box">
+          <div class="term-bar"><span>BUILD.bazel</span><span>minimal rattle_binary</span></div>
+          <pre><code>load("@rattle//bazel:rules.bzl", "rattle_binary")
+
+rattle_binary(
+    name = "hello",
+    deps = ["@rattle//library/std"],
+)</code></pre>
+        </div>
+
+        <div class="term-box">
+          <div class="term-bar"><span>Crate directory layout</span><span>audit separation</span></div>
+          <pre><code>my_crate/
+├── BUILD.bazel   # rattle_binary / rattle_library
+├── src/main.rt   # Rattle code + requires/ensures
+├── specs/        # AnTT definitions (human-audited)
+├── proofs/       # AnTT proofs (checked by kernel)
+└── lemmas/       # Exported reusable proofs</code></pre>
+        </div>
+      </div>
+
+      <pre class="code-block"><code># 1. Verified build &amp; run (from inside a bootstrapped rattle/ repo)
+bazel build //:hello
+bazel run //:hello
+
+# 2. Fast incremental proof loop (check only one function prefix)
+bazel run //PACKAGE:NAME.dev -- --only my_fn
+
+# 3. Direct AnTT check + slow-kernel recheck
+antt check src
+export ANTT_CACHE_DIR=$(mktemp -d)
+antt check src &amp;&amp; antt-core --show NAME $ANTT_CACHE_DIR</code></pre>
+
+      <div class="callout callout-err" style="margin-bottom:0;">
+        <div class="callout-title">[WARNING] <code>rattle build --unproved</code> carries zero guarantees</div>
+        <p>
+          You can iterate without Bazel using <code>rattle build --unproved --watch</code>, but
+          unproved builds skip <em>all</em> proof checks — even safe code can corrupt memory. Always
+          run a proved Bazel target before trusting a binary.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="man-line">
+        <h2 class="man-heading">NEXT STEPS</h2>
+        <span>KEEP BUILDING</span>
+      </div>
+      <div class="rule-grid rule-grid-3">
+        <a href="/cheatsheet/" class="rule-cell rule-cell-link">
+          <span class="tag tag-ok">[REFERENCE]</span>
+          <h3 style="margin-top:0.4rem;">Syntax &amp; Proof Error Cheat Sheet</h3>
+          <p style="font-size:0.88rem; margin:0;">
+            AnTT spacing rules, stateless tactics, common elaborator errors, and parser bugs.
+          </p>
+          <span class="cell-meta">OPEN /CHEATSHEET →</span>
+        </a>
+        <a href="/walkthroughs/" class="rule-cell rule-cell-link">
+          <span class="tag tag-warn">[ANNOTATED CODE]</span>
+          <h3 style="margin-top:0.4rem;">4 Real Code Walkthroughs</h3>
+          <p style="font-size:0.88rem; margin:0;">
+            Step through <code>Vec::at</code>, verified <code>zlib</code> AVX-512, and
+            <code>rattlesnake</code> sBPF proofs.
+          </p>
+          <span class="cell-meta">OPEN /WALKTHROUGHS →</span>
+        </a>
+        <a href="/guide/" class="rule-cell rule-cell-link">
+          <span class="tag">[ARCHITECTURE]</span>
+          <h3 style="margin-top:0.4rem;">Repo Architecture &amp; 4-Layer Stack</h3>
+          <p style="font-size:0.88rem; margin:0;">
+            Full tour of <code>rattle/</code>, <code>antt/</code>, <code>x86-model/</code>, and
+            missing language features.
+          </p>
+          <span class="cell-meta">OPEN /GUIDE →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

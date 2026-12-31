@@ -1,0 +1,271 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const pageUrl = new URL('/install-mac-windows/', Astro.site).href;
+const homeUrl = new URL('/', Astro.site).href;
+const installUrl = new URL('/install/', Astro.site).href;
+const ogUrl = new URL('/og.png', Astro.site).href;
+const updatedDate = '2026-12-30';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: homeUrl },
+      { '@type': 'ListItem', position: 2, name: 'Install', item: installUrl },
+      { '@type': 'ListItem', position: 3, name: 'macOS, Windows WSL 2 & AVX2', item: pageUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: 'Install Rattle on macOS, Windows (WSL 2) & Non-AVX2 CPUs',
+    description:
+      'How to run Anthropic’s Rattle (not the R GUI) on macOS Apple Silicon, Windows WSL 2, and cloud VMs, plus why pre-AVX2 CPUs crash with SIGILL.',
+    image: ogUrl,
+    url: pageUrl,
+    datePublished: updatedDate,
+    dateModified: updatedDate,
+    author: { '@type': 'Organization', name: 'rattle-community', url: 'https://github.com/rattle-community' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'Can I run Anthropic’s Rattle on macOS (Apple Silicon or Intel)?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Upstream anthropics/rattle does not run natively on macOS — it targets x86-64 Linux with AVX2 only. On a Mac, you have three options: (1) rent a temporary x86-64 AVX2 Linux cloud VM (such as Modal) for full verified builds, (2) build the AnTT proof checker alone natively on Apple Silicon via Cargo, or (3) try the unofficial community port parasxos/rattle-arm64 (note that Mac binaries are not covered by upstream Linux executable proofs).',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Does Anthropic’s Rattle work on Windows?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Yes, via WSL 2 on an x86-64 Windows PC whose CPU supports AVX2. You must allocate at least 32 GiB RAM in .wslconfig to run the 4–6 hour source bootstrap (WSL 2 defaults to half of host RAM, which will OOM on 16 GiB machines).',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Can you bypass Rattle’s AVX2 requirement on older CPUs?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'No for upstream builds. Rattle’s verified backend and x86-model target x86-64-v3 (mandating AVX2 and BMI2). Running on pre-AVX2 CPUs such as Intel Ivy Bridge crashes immediately with SIGILL (Issue #257). Use an x86-64-v3 cloud VM or build AnTT alone instead.',
+        },
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Install Rattle on macOS, Windows (WSL 2) & Non-AVX2 CPUs"
+  description="How to run Anthropic’s Rattle (not the R GUI) on macOS Apple Silicon, Windows WSL 2, and cloud VMs, plus why pre-AVX2 CPUs crash with SIGILL."
+  ogType="article"
+  updatedDate={updatedDate}
+  jsonLd={jsonLd}
+>
+  <section class="section section-first page-header">
+    <div class="container">
+      <div class="man-line">
+        <span>RATTLE(1) — MACOS, WINDOWS &amp; AVX2 GUIDE</span>
+        <span>ANTHROPIC’S RATTLE (NOT R GUI) · UPDATED <time datetime={updatedDate}>{updatedDate}</time></span>
+      </div>
+      <h1>Install Anthropic’s Rattle on macOS, Windows &amp; Non-AVX2 CPUs</h1>
+      <p>
+        This guide covers <strong>Anthropic’s Rattle systems programming language</strong>
+        (<a href="https://github.com/anthropics/rattle" target="_blank" rel="noopener noreferrer"><code>anthropics/rattle</code> ↗</a>,
+        released December 2026) — <em>not</em> the legacy R data-mining GUI package. Upstream
+        targets <strong>x86-64 Linux with AVX2</strong> only; below are the exact workarounds for
+        Mac, Windows WSL 2, and older CPUs.
+      </p>
+      <div class="btn-row">
+        <a href="/install/" class="btn btn-primary">← Interactive Host Readiness Checker</a>
+        <a href="/tutorial/" class="btn btn-ghost">15-Minute Tutorial →</a>
+        <a href="/github/" class="btn btn-ghost">Official Repo Status →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="disambiguation">
+    <div class="container">
+      <div class="callout" style="margin:0;">
+        <div class="callout-title">[DISAMBIGUATION] Looking for the R data-science GUI ("Rattle for R")?</div>
+        <p>
+          If you want Graham Williams’ long-running R/Flutter data-mining GUI
+          (<code>install.packages("rattle")</code>, GPL ≥ 2), visit
+          <a href="https://rattle.togaware.com/" target="_blank" rel="noopener noreferrer">rattle.togaware.com ↗</a>.
+          Everything on <code>rattle-lang.org</code> is about <strong>Anthropic’s Rust-like
+          verified systems language</strong> and its AnTT proof checker.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="compatibility-matrix">
+    <div class="container">
+      <div class="man-line">
+        <h2 class="man-heading">OS &amp; CPU COMPATIBILITY MATRIX</h2>
+        <span>AVX2 / X86-64-V3 REQUIREMENT</span>
+      </div>
+      <div class="table-wrap">
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Platform / CPU</th>
+              <th>Upstream Rattle Compiler</th>
+              <th>AnTT Proof Checker Only</th>
+              <th>Recommended Path</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono-key">x86-64 Linux + AVX2</td>
+              <td><span class="tag tag-ok">[NATIVE SUPPORT]</span></td>
+              <td><span class="tag tag-ok">[NATIVE]</span></td>
+              <td>Run <code>./bootstrap.sh</code> directly (32 GiB RAM, 12+ cores, 4–6 h)</td>
+            </tr>
+            <tr>
+              <td class="mono-key">Windows (x86-64 + AVX2)</td>
+              <td><span class="tag tag-warn">[VIA WSL 2]</span></td>
+              <td><span class="tag tag-ok">[WSL 2 / NATIVE]</span></td>
+              <td>Ubuntu in WSL 2 with <code>memory=32GB</code> in <code>.wslconfig</code></td>
+            </tr>
+            <tr>
+              <td class="mono-key">macOS Apple Silicon (M1–M4)</td>
+              <td><span class="tag tag-err">[NOT SUPPORTED UPSTREAM]</span></td>
+              <td><span class="tag tag-ok">[NATIVE CARGO]</span></td>
+              <td>Cloud x86-64 AVX2 Linux VM (e.g., Modal) for full proofs, or <code>antt</code> natively / community <code>rattle-arm64</code></td>
+            </tr>
+            <tr>
+              <td class="mono-key">macOS Intel (x86-64 + AVX2)</td>
+              <td><span class="tag tag-err">[NO MACOS TARGET]</span></td>
+              <td><span class="tag tag-ok">[NATIVE CARGO]</span></td>
+              <td>Linux VM (Lima / Colima / Docker) or cloud x86-64 Linux instance</td>
+            </tr>
+            <tr>
+              <td class="mono-key">Older x86-64 (no AVX2)</td>
+              <td><span class="tag tag-err">[CRASHES: SIGILL]</span></td>
+              <td><span class="tag tag-ok">[NATIVE CARGO]</span></td>
+              <td>Cannot bypass AVX2 upstream (<a href="https://github.com/anthropics/rattle/issues/257" target="_blank" rel="noopener noreferrer">Issue #257 ↗</a>); use a cloud x86-64-v3 VM</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="windows-wsl2">
+    <div class="container">
+      <div class="man-line">
+        <h2 class="man-heading">WINDOWS (WSL 2) SETUP</h2>
+        <span>.WSLCONFIG · AVX2 CHECK · BOOTSTRAP</span>
+      </div>
+      <p class="section-lead">
+        Upstream has no native Windows build, so use an x86-64 Linux distribution inside
+        <strong>WSL 2</strong>. The #1 failure mode on Windows (<a href="https://github.com/anthropics/rattle/issues/1644" target="_blank" rel="noopener noreferrer">Issue #1644 ↗</a>)
+        is WSL 2 defaulting to half your host RAM (e.g., 7.7 GiB on a 16 GiB PC), which causes
+        OOM during the 32 GiB source bootstrap.
+      </p>
+      <div class="term-box" style="margin-bottom:1rem;">
+        <div class="term-bar"><span>%USERPROFILE%\.wslconfig</span><span>allocate RAM + swap before wsl --shutdown</span></div>
+        <pre><code>[wsl2]
+memory=32GB
+swap=16GB
+processors=12</code></pre>
+      </div>
+      <pre class="code-block"><code># Inside Ubuntu WSL 2: verify x86-64 + AVX2 first (must print &gt;= 1)
+uname -m
+grep -c avx2 /proc/cpuinfo
+
+# Install prerequisites &amp; bootstrap from source (4-6h on 12 cores)
+git clone https://github.com/anthropics/rattle.git
+cd rattle/antt &amp;&amp; rustup target add x86_64-unknown-linux-musl
+cd ../rattle &amp;&amp; ./bootstrap.sh
+
+# Verify your first proved program
+echo hello | bazel run //tests/programs/cat</code></pre>
+      <p style="font-size:0.88rem; margin:0;">
+        <em>Community note:</em> Unofficial fork <code>rattle-foundation/rattle</code> merged
+        PR #1101 enabling <code>cargo rattle prove</code> on Windows targeting x86-64 Linux,
+        though upstream <code>anthropics/rattle</code> still requires Linux/WSL 2.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="macos">
+    <div class="container">
+      <div class="man-line">
+        <h2 class="man-heading">MACOS (APPLE SILICON &amp; INTEL) WORKAROUNDS</h2>
+        <span>CLOUD VM · NATIVE ANTT · COMMUNITY ARM64 PORT</span>
+      </div>
+      <div class="rule-grid rule-grid-3" style="margin-bottom:1.25rem;">
+        <div class="rule-cell">
+          <span class="tag tag-ok">[OPTION 1 · FULL PROOFS]</span>
+          <h3 style="margin-top:0.4rem;">x86-64 AVX2 Cloud VM / Container</h3>
+          <p style="font-size:0.88rem; margin:0;">
+            Co-creator Sujay Jayakar recommends spinning up a temporary x86-64 Linux box (e.g.,
+            <strong>Modal</strong>, AWS/GCP x86-64-v3 instance with 12+ vCPUs and 32+ GiB RAM) to
+            run the full verified compiler and <code>x86-model</code> proofs.
+          </p>
+        </div>
+        <div class="rule-cell">
+          <span class="tag tag-warn">[OPTION 2 · LOCAL PROVER]</span>
+          <h3 style="margin-top:0.4rem;">Build AnTT natively on Apple Silicon</h3>
+          <p style="font-size:0.88rem; margin:0;">
+            <code>antt/</code> is pure Rust and compiles natively on macOS ARM64 in ~3–15 minutes
+            (~9 GiB RAM) so you can write and check <code>.antt</code> proofs locally.
+          </p>
+        </div>
+        <div class="rule-cell">
+          <span class="tag tag-warn">[OPTION 3 · UNOFFICIAL PORT]</span>
+          <h3 style="margin-top:0.4rem;">Community <code>parasxos/rattle-arm64</code></h3>
+          <p style="font-size:0.88rem; margin:0;">
+            Ships a Homebrew tap for macOS 26+ Apple Silicon (v0.4.0 checks MIR by default).
+            <strong>Caveat:</strong> Mac binaries are <em>not</em> covered by upstream’s Linux
+            x86-64 executable proofs.
+          </p>
+        </div>
+      </div>
+
+      <pre class="code-block"><code># Option 2: Build the AnTT proof checker natively on Apple Silicon (macOS)
+git clone https://github.com/anthropics/rattle.git
+cd rattle/antt
+cargo build --release -p antt -p antt-core
+./target/release/antt check lib
+
+# Option 3: Unofficial community Apple Silicon port (macOS 26+, Homebrew, Xcode CLT)
+brew install parasxos/tap/rattle-arm64
+sample="$(brew --prefix rattle-arm64)/libexec/examples/hello.rt"
+rattle-mac "$sample" -o "$(mktemp -d)/hello" --run</code></pre>
+    </div>
+  </section>
+
+  <section class="section" id="avx2">
+    <div class="container">
+      <div class="man-line">
+        <h2 class="man-heading">WHY AVX2 IS REQUIRED (AND CAN YOU BYPASS IT?)</h2>
+        <span>X86-64-V3 · ISSUE #257 · AVX-512</span>
+      </div>
+      <div class="callout callout-err" style="margin-bottom:0;">
+        <div class="callout-title">[NO BYPASS UPSTREAM] Pre-AVX2 CPUs crash with <code>SIGILL</code></div>
+        <p>
+          Rattle’s verified backend and <code>x86-model</code> target the
+          <strong><code>x86-64-v3</code></strong> ISA baseline (requiring <strong>AVX2</strong>
+          and <strong>BMI2</strong>). In
+          <a href="https://github.com/anthropics/rattle/issues/257" target="_blank" rel="noopener noreferrer"><code>anthropics/rattle#257</code> ↗</a>,
+          testing on an Intel Core i5-3330 (Ivy Bridge: SSE4.2/AVX, no AVX2) crashed immediately
+          with <code>SIGILL</code>. There is currently <strong>no flag to bypass AVX2</strong> in
+          upstream Rattle; <strong>AVX-512</strong> is optional and only needed for the
+          <code>examples/zlib</code> <code>assembly</code> SIMD variant. If your local machine lacks
+          AVX2, use an x86-64-v3 cloud VM or run our
+          <a href="/playground/">browser playground</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,351 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Term from '../components/Term.astro';
+
+const pageUrl = new URL('/cheatsheet/', Astro.site).href;
+const homeUrl = new URL('/', Astro.site).href;
+const ogUrl = new URL('/og.png', Astro.site).href;
+const updatedDate = '2026-12-30';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: homeUrl },
+      { '@type': 'ListItem', position: 2, name: 'Syntax & Proof Error Cheat Sheet', item: pageUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: 'Rattle & AnTT Cheat Sheet: Syntax, Tactics & Proof Errors',
+    description:
+      'Quick reference for Rattle (.rt) contracts, AnTT (.antt) syntax vs. Lean 4/Agda, common proof errors, parser bugs on 3237c14, and Bazel CLI.',
+    image: ogUrl,
+    url: pageUrl,
+    datePublished: updatedDate,
+    dateModified: updatedDate,
+    author: { '@type': 'Organization', name: 'rattle-community', url: 'https://github.com/rattle-community' },
+  },
+];
+---
+
+<BaseLayout
+  title="Rattle & AnTT Cheat Sheet: Syntax, Tactics & Proof Errors"
+  description="Quick reference for Rattle (.rt) contracts, AnTT (.antt) syntax vs. Lean 4/Agda, common proof errors, parser bugs on 3237c14, and Bazel CLI."
+  ogType="article"
+  updatedDate={updatedDate}
+  jsonLd={jsonLd}
+>
+  <section class="section section-first page-header">
+    <div class="container">
+      <div class="man-line">
+        <span>RATTLE(1) — SYNTAX &amp; PROOF ERROR CHEAT SHEET</span>
+        <span>.RT · .ANTT · DIAGNOSTICS · UPDATED <time datetime={updatedDate}>{updatedDate}</time></span>
+      </div>
+      <h1>Rattle &amp; AnTT Syntax &amp; Proof Error Cheat Sheet</h1>
+      <p>
+        Quick-reference cards for Rattle <code>.rt</code> contracts, AnTT <code>.antt</code>
+        syntax (especially if you’re coming from Lean 4 or Agda), every common elaborator proof
+        error, known upstream parser bugs on commit <code>3237c14</code>, and CLI commands.
+      </p>
+      <div class="btn-row">
+        <a href="/tutorial/" class="btn btn-primary">← 15-Minute Tutorial</a>
+        <a href="#proof-errors" class="btn btn-ghost">Jump to Proof Errors ↓</a>
+        <a href="#parser-bugs" class="btn btn-ghost">Known Parser Bugs ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="rattle-syntax">
+    <div class="container">
+      <div class="man-line">
+        <h2 class="man-heading">RATTLE (.RT) CONTRACTS &amp; ATTRIBUTES</h2>
+        <span>SURFACE LANGUAGE QUICK REF</span>
+      </div>
+      <div class="table-wrap">
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Construct</th>
+              <th>Example</th>
+              <th>Meaning / Caveat</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono-key">requires / ensures</td>
+              <td><code>requires {'{'} i &lt; length s.now {'}'}</code></td>
+              <td>Caller-proved precondition / return postcondition (<code>result</code> names return value); zero runtime cost</td>
+            </tr>
+            <tr>
+              <td class="mono-key">.now / .old / .new</td>
+              <td><code>self.new ≡ self.old ++ [ v ]</code></td>
+              <td><code>&amp;T</code> uses <code>x.now</code>; <code>&amp;mut T</code> uses entry <code>x.old</code> and borrow-end <code>x.new</code></td>
+            </tr>
+            <tr>
+              <td class="mono-key">#[total] / #[partial]</td>
+              <td><code>#![total]</code> (crate-wide)</td>
+              <td>No UB, no panics, terminates, forbids I/O. Opt a function out with <code>#[partial]</code></td>
+            </tr>
+            <tr>
+              <td class="mono-key">#[never_panics]</td>
+              <td><code>#[never_panics] fn parse(...)</code></td>
+              <td>Proves panic-freedom without requiring termination</td>
+            </tr>
+            <tr>
+              <td class="mono-key">#[unconfined]</td>
+              <td><code>#[unconfined] fn main() -&gt; u8</code></td>
+              <td>Required for <code>println!</code> or syscalls; cannot combine with <code>#[total]</code> or <code>main</code> <code>ensures</code></td>
+            </tr>
+            <tr>
+              <td class="mono-key">#[derive(Drop)]</td>
+              <td><code>#[derive(Drop)] struct Foo</code></td>
+              <td>Plain Rattle structs are <strong>linear</strong> (must be consumed); derive <code>Drop</code> for Rust-like affine behavior</td>
+            </tr>
+            <tr>
+              <td class="mono-key">ghost / Model</td>
+              <td><code>ghost even: {'{'} n % 2 ≡ 0 {'}'}</code></td>
+              <td>Proof-only fields/trait items (zero runtime bytes); <code>impl</code> cannot add extra clauses beyond its trait</td>
+            </tr>
+            <tr>
+              <td class="mono-key">prove! {'{ ... }'}</td>
+              <td><code>prove! {'{'} a &lt; b {'}'}</code></td>
+              <td>Inline proof hint to split a stuck goal into intermediate facts</td>
+            </tr>
+            <tr>
+              <td class="mono-key">#![dialect(Rust)]</td>
+              <td><code>.rs</code> files or crate attr</td>
+              <td>Memory safety only (runtime abort on overflow/bounds); no contracts, <code>ghost</code>, or <code>#[total]</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="antt-syntax">
+    <div class="container">
+      <div class="man-line">
+        <h2 class="man-heading">ANTT (.ANTT) SYNTAX VS. LEAN 4 / AGDA</h2>
+        <span>SPACING · TACTICS · CONTROLLED UNFOLDING</span>
+      </div>
+      <div class="callout callout-err" style="margin-bottom:1.25rem;">
+        <div class="callout-title">[CRITICAL] Whitespace is mandatory around operators &amp; brackets</div>
+        <p>
+          Always write <code>a + b</code> and <code>[ 1, 2 ]</code> with spaces. In AnTT,
+          <code>a+b</code> parses as a <strong>single identifier</strong>, and <code>[1</code> is a
+          parse error.
+        </p>
+      </div>
+      <div class="table-wrap">
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Concept</th>
+              <th>AnTT Syntax</th>
+              <th>Gotcha (Coming from Lean 4 / Agda)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono-key">Functions &amp; ∀</td>
+              <td><code>(x : A) → B</code> and <code>λ x. e</code></td>
+              <td>Use <code>→</code> (not <code>-&gt;</code>) and <code>λ x. e</code> (not <code>fun x =&gt; e</code> or <code>∀ x</code>)</td>
+            </tr>
+            <tr>
+              <td class="mono-key">Path equality</td>
+              <td><code>x ≡ y</code>, <code>refl</code> (from <code>std.Path</code>)</td>
+              <td>Import <code>refl</code> from <code>std.Path</code> or it resolves to <code>Prim.Id</code></td>
+            </tr>
+            <tr>
+              <td class="mono-key">Inequalities &amp; ops</td>
+              <td><code>b ≤ a</code>, <code>b &lt; a</code>, <code>◌+◌</code></td>
+              <td>No <code>≥</code>, <code>&gt;</code>, <code>∘</code>, or <code>id</code> in <code>std</code>; use <code>◌+◌</code> instead of Agda’s <code>_+_</code></td>
+            </tr>
+            <tr>
+              <td class="mono-key">Tuples &amp; projections</td>
+              <td><code>p.0</code>, <code>A × B × C</code></td>
+              <td>0-indexed (<code>p.0</code>, not <code>p.1</code>/<code>fst</code>); <code>A × B × C</code> is a flat triple, not nested pairs</td>
+            </tr>
+            <tr>
+              <td class="mono-key">Holes vs. wildcards</td>
+              <td><code>?name</code> or <code>{'{! e !}'}</code> vs. <code>_</code></td>
+              <td><code>_</code> asks AnTT to infer; use <code>?name</code> for an interactive hole</td>
+            </tr>
+            <tr>
+              <td class="mono-key">Nat patterns</td>
+              <td><code>zero</code>, <code>suc n</code></td>
+              <td>No <code>0</code>, <code>n + 1</code>, as-patterns <code>n@(suc m)</code>, or dot patterns <code>.x</code></td>
+            </tr>
+            <tr>
+              <td class="mono-key">Stateless tactics</td>
+              <td><code>omega</code>, <code>simp (a, b)</code>, <code>rw (a, ← b) t</code>, <code>cc</code>, <code>grind</code></td>
+              <td>Terms, not <code>by</code> blocks; <code>simp (a, b)</code> uses <em>only</em> the listed lemmas; <code>omega</code>/<code>grind</code> need <code>"native-extensions": ["nat"]</code></td>
+            </tr>
+            <tr>
+              <td class="mono-key">Unfolding</td>
+              <td><code>unfolding f g</code> (body) / <code>abbrev</code> (sig)</td>
+              <td>Definitions are opaque by default (<Term id="controlled-unfolding">controlled unfolding</Term>); export with <code>unfoldable pub</code> / <code>abbrev pub</code></td>
+            </tr>
+            <tr>
+              <td class="mono-key">Conditionals</td>
+              <td><code>cond c a b</code> (<code>Bool</code>) / <code>ite d a b</code> (<code>Dec</code>)</td>
+              <td><code>yes</code> and <code>no</code> are constructors — never use them as variable names</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="proof-errors">
+    <div class="container">
+      <div class="man-line">
+        <h2 class="man-heading">COMMON ANTT PROOF ERRORS &amp; FIXES</h2>
+        <span>ELABORATOR DIAGNOSTICS</span>
+      </div>
+      <div class="table-wrap">
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Error / Symptom</th>
+              <th>Why It Happens</th>
+              <th>Fix</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono-key">TypeMismatch</td>
+              <td>Expected vs. actual types don’t unify — often because a definition is opaque</td>
+              <td>Read the diagnostic’s diff and add the suggested <code>unfolding f g</code> clause</td>
+            </tr>
+            <tr>
+              <td class="mono-key">CannotInfer</td>
+              <td>Untyped <code>λ</code>, tuple, <code>elim</code>, numeral, hole, or tactic where no expected type is known</td>
+              <td>Bind to a typed <code>let x : T = ...</code> or extract a helper with an explicit signature</td>
+            </tr>
+            <tr>
+              <td class="mono-key">ConstructorOfWrongType (<code>refl</code>)</td>
+              <td>Unqualified <code>refl</code> resolved to <code>Prim.Id</code> instead of cubical path equality</td>
+              <td>Add <code>use std.Path.refl</code></td>
+            </tr>
+            <tr>
+              <td class="mono-key">NotStructural</td>
+              <td>Recursive call goes through a <code>let</code> binding instead of a direct pattern sub-term</td>
+              <td>Recurse directly on the pattern variable (e.g., <code>n</code> from <code>suc n</code>)</td>
+            </tr>
+            <tr>
+              <td class="mono-key">MissingCases / NotExactSplit</td>
+              <td>Pattern match doesn’t cover all constructors or splits a stuck expression</td>
+              <td>Paste the exact missing clause printed by <code>MissingCases</code></td>
+            </tr>
+            <tr>
+              <td class="mono-key">IndexEquationNotSolved</td>
+              <td>Indexed type parameter is stuck during elimination</td>
+              <td>Bind the index to a variable <code>k</code> and pass <code>Id _ k (...)</code> (or <code>id_to_path e</code> for <code>omega</code>/<code>cc</code>/<code>grind_qf</code>)</td>
+            </tr>
+            <tr>
+              <td class="mono-key">RewriteUndetermined / RewriteNoOccurrence</td>
+              <td>Goal/lemma argument isn’t determined yet, or <code>simp</code> hit a rewrite cycle</td>
+              <td>Supply explicit arguments to the lemma or remove the looping equation from <code>simp (...)</code></td>
+            </tr>
+            <tr>
+              <td class="mono-key">ImplicitRequired / unsolved ?k</td>
+              <td>AnTT refused to guess an implicit or typeclass instance</td>
+              <td>Pass explicitly: <code>f {'{'}x = ...{'}'}</code> or instance <code>f ⦃o = e⦄</code></td>
+            </tr>
+            <tr>
+              <td class="mono-key">ResourceLimit</td>
+              <td>Declaration exceeded the default <strong>50,000,000-step</strong> budget</td>
+              <td>Trim <code>unfolding</code> lists and lift <code>where</code> helpers to top-level definitions</td>
+            </tr>
+            <tr>
+              <td class="mono-key">Silent catch-all pattern</td>
+              <td>Typo, unimported constructor, or constant in a pattern (e.g., <code>Some LIMIT</code>)</td>
+              <td>Binds a fresh variable matching everything! Double-check imports and never match constants directly</td>
+            </tr>
+            <tr>
+              <td class="mono-key">ClauseNotConfirmed</td>
+              <td>Compiler-side defect in AnTT (exit status 1)</td>
+              <td>Check cache freshness (<code>ANTT_CACHE_DIR=$(mktemp -d)</code>) and simplify the clause</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="parser-bugs">
+    <div class="container">
+      <div class="man-line">
+        <h2 class="man-heading">KNOWN UPSTREAM PARSER &amp; ELABORATOR BUGS</h2>
+        <span>COMMIT 3237C14 · WORKAROUNDS</span>
+      </div>
+      <div class="table-wrap">
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Issue</th>
+              <th>Trigger</th>
+              <th>Workaround</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono-key"><a href="https://github.com/anthropics/rattle/issues/93" target="_blank" rel="noopener noreferrer">#93 ↗</a></td>
+              <td>In-body <code>ghost x: {'{ ℕ }'} = {'{ 1 }'};</code> truncated at first <code>{'{ ... }'}</code></td>
+              <td>Use struct/trait ghost fields or <code>ghost {'{ from a use b }'};</code></td>
+            </tr>
+            <tr>
+              <td class="mono-key"><a href="https://github.com/anthropics/rattle/issues/144" target="_blank" rel="noopener noreferrer">#144 ↗</a></td>
+              <td>Hint attribute directly before an <code>async</code> closure fails to parse</td>
+              <td>Place hints on non-<code>async</code> closures (<code>||</code>, <code>|x|</code>, <code>move</code>) or helper functions</td>
+            </tr>
+            <tr>
+              <td class="mono-key"><a href="https://github.com/anthropics/rattle/issues/53" target="_blank" rel="noopener noreferrer">#53 ↗</a></td>
+              <td><code>#[allow(unreachable_patterns)]</code> on a <code>match</code> arm fails with <code>expected a pattern</code></td>
+              <td>Move the attribute to the enclosing function or remove the dead arm</td>
+            </tr>
+            <tr>
+              <td class="mono-key"><a href="https://github.com/anthropics/rattle/issues/1451" target="_blank" rel="noopener noreferrer">#1451 ↗</a></td>
+              <td><code>antt-formats</code> accepts duplicate <code>--@ module</code>/<code>--@ content</code> headers that <code>antt-core</code> rejects</td>
+              <td>Always run a clean <code>antt-core</code> recheck on final proofs</td>
+            </tr>
+            <tr>
+              <td class="mono-key"><a href="https://github.com/anthropics/rattle/issues/1802" target="_blank" rel="noopener noreferrer">#1802 ↗</a></td>
+              <td><code>ap (λ n. drop n xs) (omega ..)</code> fails asking for implicit <code>{'{x}'}</code></td>
+              <td>Pass <code>{'{x = ...}'}</code> explicitly or bind the proof to a typed <code>let</code> first</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="cli">
+    <div class="container">
+      <div class="man-line">
+        <h2 class="man-heading">BAZEL &amp; ANTT CLI QUICK REFERENCE</h2>
+        <span>COPY-PASTE COMMANDS</span>
+      </div>
+      <pre class="code-block"><code># Verified build, run, and targeted incremental proof check
+bazel build //:target
+bazel run //PACKAGE:NAME.dev -- --only fn_prefix
+bazel test //compiler:proved //compiler:verdicts
+
+# AnTT inspection &amp; slow-kernel recheck (always set pipefail when piping!)
+set -o pipefail
+antt check --allow-holes src/Foo.antt
+antt info FILE:LINE:COL      # inspect type &amp; goal at cursor
+antt type FILE NAME          # print elaborated type
+antt nf FILE NAME            # print normal form
+antt report FILE             # JSON diagnostic report
+
+# Authoritative recheck with fresh cache + slow kernel (kernels/proved)
+export ANTT_CACHE_DIR=$(mktemp -d)
+antt check src &amp;&amp; antt-core --show NAME $ANTT_CACHE_DIR</code></pre>
+    </div>
+  </section>
+</BaseLayout>

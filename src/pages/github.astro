@@ -1,0 +1,244 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import repoStatus from '../data/repo-status.json';
+
+const pageUrl = new URL('/github/', Astro.site).href;
+const homeUrl = new URL('/', Astro.site).href;
+const ogUrl = new URL('/og.png', Astro.site).href;
+const updatedDate = '2026-12-30';
+
+const starsFormatted = repoStatus.stars.toLocaleString('en-US');
+const forksFormatted = repoStatus.forks.toLocaleString('en-US');
+const issuesFormatted = repoStatus.openIssues.toLocaleString('en-US');
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: homeUrl },
+      { '@type': 'ListItem', position: 2, name: 'GitHub & Official Status', item: pageUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: 'Anthropic Rattle GitHub Repo, License & Status Tracker',
+    description:
+      'Official anthropics/rattle GitHub repo status, Apache-2.0 vs. MITNC-1.0 license facts, viral PR #27 context, and active community forks.',
+    image: ogUrl,
+    url: pageUrl,
+    datePublished: updatedDate,
+    dateModified: updatedDate,
+    author: { '@type': 'Organization', name: 'rattle-community', url: 'https://github.com/rattle-community' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'What is the official GitHub repo and website for Anthropic’s Rattle?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'The only official repository is github.com/anthropics/rattle (published December 17, 2026 by Anthropic PBC). Anthropic does not operate an official standalone Rattle website or X account; rattle-lang.org is an independent community field guide maintained by rattle-community.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'What license does Anthropic’s Rattle use — Apache-2.0 or MITNC-1.0?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Official anthropics/rattle is licensed under Apache License 2.0 (Copyright 2026 Anthropic PBC), with folder-level third-party NOTICE files. MITNC-1.0 ("MIT + NO CLAUDE") is not Anthropic’s license — it came from an unmerged external pull request (#1444).',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Why is anthropics/rattle marked "Not maintained and not accepting contributions"?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Anthropic released the December 17, 2026 snapshot (commit 3237c14) as an open-source research preview and locked PRs to collaborators. However, co-creator Sujay Jayakar confirmed on December 22, 2026 that Anthropic’s Rattle team works on the language full-time and will share 2027 plans in the new year.',
+        },
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Anthropic Rattle GitHub Repo, License & Status Tracker"
+  description="Official anthropics/rattle GitHub repo status, Apache-2.0 vs. MITNC-1.0 license facts, viral PR #27 context, and active community forks."
+  ogType="article"
+  updatedDate={updatedDate}
+  jsonLd={jsonLd}
+>
+  <section class="section section-first page-header">
+    <div class="container">
+      <div class="man-line">
+        <span>RATTLE(1) — GITHUB &amp; OFFICIAL STATUS</span>
+        <span>ANTHROPICS/RATTLE · UPDATED <time datetime={updatedDate}>{updatedDate}</time></span>
+      </div>
+      <h1>Anthropic Rattle GitHub Repo &amp; Official Status</h1>
+      <p>
+        Looking for the official Anthropic Rattle repository, website, or license terms? The
+        <strong>only official source</strong> is
+        <a href={repoStatus.url} target="_blank" rel="noopener noreferrer"><code>github.com/anthropics/rattle</code> ↗</a>.
+        <code>rattle-lang.org</code> is an independent community field guide maintained by
+        <code>rattle-community</code> — not affiliated with Anthropic PBC.
+      </p>
+      <div class="btn-row">
+        <a href={repoStatus.url} class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+          Open anthropics/rattle on GitHub ↗
+        </a>
+        <a href="/install-mac-windows/" class="btn btn-ghost">Install Guide →</a>
+        <a href="/ecosystem/" class="btn btn-ghost">Full Ecosystem Index →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="status-snapshot">
+    <div class="container">
+      <div class="man-line">
+        <h2 class="man-heading">UPSTREAM REPOSITORY SNAPSHOT</h2>
+        <span><a href={repoStatus.url} target="_blank" rel="noopener noreferrer">CHECK LIVE ON GITHUB ↗</a></span>
+      </div>
+      <div class="table-wrap">
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Field</th>
+              <th>Observed Value</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono-key">Repository</td>
+              <td><a href={repoStatus.url} target="_blank" rel="noopener noreferrer"><code>{repoStatus.repo}</code> ↗</a></td>
+              <td>Single public monorepo containing <code>rattle/</code>, <code>antt/</code>, <code>x86-model/</code>, and <code>skills/</code></td>
+            </tr>
+            <tr>
+              <td class="mono-key">Stars / Forks / Issues</td>
+              <td><strong>{starsFormatted} ★</strong> · {forksFormatted} forks · {issuesFormatted} open issues &amp; PRs</td>
+              <td>Repo size ~{repoStatus.sizeMb} MB (57,870 files / 13.28M lines per Dec 22 lineage audit)</td>
+            </tr>
+            <tr>
+              <td class="mono-key">Published Commit</td>
+              <td><code>3237c14</code> (<code>"Initial release"</code>, {repoStatus.snapshotDate})</td>
+              <td>No published GitHub Releases or prebuilt binaries yet; 0 follow-up commits on <code>main</code></td>
+            </tr>
+            <tr>
+              <td class="mono-key">Official License</td>
+              <td><span class="tag tag-ok">[{repoStatus.license.toUpperCase()}]</span></td>
+              <td>Copyright 2026 Anthropic PBC (plus folder <code>NOTICE</code> files for Intel XED, Lean 4, Cephes, Linux, <code>lean-zip</code>)</td>
+            </tr>
+            <tr>
+              <td class="mono-key">Maintenance Status</td>
+              <td><span class="tag tag-warn">[RESEARCH PREVIEW]</span></td>
+              <td>{repoStatus.maintenanceStatus}; collaborators-only PRs; Anthropic team works on Rattle full-time with 2027 plans coming</td>
+            </tr>
+            <tr>
+              <td class="mono-key">Official Website / X</td>
+              <td><strong>None</strong> (GitHub repo only)</td>
+              <td>No official Anthropic Rattle domain, X account, or crypto token exists — treat lookalikes as third-party</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="license-and-pr">
+    <div class="container">
+      <div class="man-line">
+        <h2 class="man-heading">LICENSE MYTHS &amp; THE VIRAL "NO THANKS" PR</h2>
+        <span>APACHE-2.0 VS. MITNC-1.0 · PR #27</span>
+      </div>
+      <div class="rule-grid rule-grid-2">
+        <div class="rule-cell">
+          <span class="tag tag-ok">[APACHE-2.0 · NOT MITNC]</span>
+          <h3 style="margin-top:0.4rem;">Clarifying the MITNC-1.0 license rumor</h3>
+          <p style="margin:0;">
+            Official <code>anthropics/rattle</code> is open source under
+            <a href="https://github.com/anthropics/rattle/blob/main/LICENSE" target="_blank" rel="noopener noreferrer"><strong>Apache License 2.0</strong> ↗</a>.
+            References online to <code>MITNC-1.0</code> (“MIT + NO CLAUDE License”) come from an
+            <strong>unmerged external community pull request (#1444)</strong> opened on Dec 20,
+            2026 — not from Anthropic. You can freely fork, build, and study Rattle under
+            Apache-2.0 terms (subject to Section 6 trademark limits and upstream’s “not security
+            audited / not for production” warning).
+          </p>
+        </div>
+
+        <div class="rule-cell">
+          <span class="tag tag-warn">[PR #27 · NOT ACCEPTING PRS]</span>
+          <h3 style="margin-top:0.4rem;">What happened with the "No Thanks" PR?</h3>
+          <p style="margin:0;">
+            Because the Dec 17 preview shipped with a banner stating <em>“Not maintained and not
+            accepting contributions,”</em> external PR #27 (<em>“No Thanks”</em>, proposing to
+            delete all 13.27M lines) went viral with 12,400+ GitHub reactions before PR creation was
+            restricted to collaborators. On Dec 22, co-creator Sujay Jayakar clarified that
+            Anthropic’s team continues developing Rattle internally full-time and will share 2027
+            plans in the new year.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="community-forks">
+    <div class="container">
+      <div class="man-line">
+        <h2 class="man-heading">ACTIVE COMMUNITY FORKS (UNOFFICIAL)</h2>
+        <span>WHERE EXTERNAL PRS LIVE TODAY</span>
+      </div>
+      <p class="section-lead">
+        Since <code>anthropics/rattle</code> does not accept external PRs, community contributors
+        have organized around several active Apache-2.0 forks. Treat all forks as unofficial and
+        check whether changes are proved or only tested:
+      </p>
+      <div class="table-wrap">
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Fork / Project</th>
+              <th>Focus</th>
+              <th>Notable Progress</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono-key"><a href="https://openrattle.org/" target="_blank" rel="noopener noreferrer">openrattleorg/rattle ↗</a></td>
+              <td>Largest community fork</td>
+              <td>5,750+ commits ahead of upstream, 97+ contributors, CI &amp; native Apple Silicon / ARM64 AnTT builds (most added features tested, not yet proved)</td>
+            </tr>
+            <tr>
+              <td class="mono-key"><a href="https://github.com/rattle-foundation/rattle" target="_blank" rel="noopener noreferrer">rattle-foundation/rattle ↗</a></td>
+              <td>Volunteer foundation fork</td>
+              <td>Preview 4 (795+ commits, 150+ security fixes), Latchkey CI sponsorship, merged Windows <code>cargo rattle prove</code> (#1101)</td>
+            </tr>
+            <tr>
+              <td class="mono-key"><a href="https://github.com/parasxos/rattle-arm64" target="_blank" rel="noopener noreferrer">parasxos/rattle-arm64 ↗</a></td>
+              <td>Native macOS Apple Silicon &amp; ARM64 Linux</td>
+              <td>Homebrew tap (<code>rattle-mac</code>, v0.4.0 checks MIR by default); Mac binaries are not covered by upstream Linux executable proofs</td>
+            </tr>
+            <tr>
+              <td class="mono-key"><a href="https://github.com/Droptops/rattle-arm64" target="_blank" rel="noopener noreferrer">Droptops/rattle-arm64 ↗</a></td>
+              <td>AArch64 Linux research port</td>
+              <td>Pinned at <code>3237c14</code>, tested on Ubuntu 24.04 ARM64; upstream x86-64 proofs do not transfer automatically</td>
+            </tr>
+            <tr>
+              <td class="mono-key"><a href="https://github.com/guizo-lang" target="_blank" rel="noopener noreferrer">guizo-lang/guizo ↗</a></td>
+              <td>Community derivative &amp; ergonomics</td>
+              <td>1,120+ commits, 46 contributors, one-command Linux install, Apache-2.0</td>
+            </tr>
+            <tr>
+              <td class="mono-key"><a href="https://github.com/Tom-R-Main/OpenRattle" target="_blank" rel="noopener noreferrer">Tom-R-Main/OpenRattle ↗</a></td>
+              <td>Portability &amp; Lean 4 scaffold</td>
+              <td>PR triage + zero-dependency Lean 4 prototyping scaffold with 3–4 min <code>./scripts/quickstart.sh</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

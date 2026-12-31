@@ -15,27 +15,19 @@ const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'TechArticle',
-    headline: 'Rattle vs. Rust, Verus, Lean 4 & Bend: Benchmarks & FAQ',
+    headline: 'Rattle Comparison Hub: Rust, Lean 4, Verus, Blood & FAQ',
     description:
-      'Rattle vs. Rust explained: compile speed, proof-elided bounds checks vs. LLVM, AnTT vs. Verus, Lean 4, and Bend, plus creator FAQ.',
+      'Master comparison of Anthropic’s Rattle vs. Rust, Verus, Kani, Lean 4, Bend, Blood, and CompCert — plus creator Q&A and live simulator.',
     image: 'https://rattle-lang.org/og.png',
     url: 'https://rattle-lang.org/compare/',
     datePublished: '2026-12-18',
-    dateModified: '2026-12-25',
+    dateModified: '2026-12-30',
     author: { '@type': 'Organization', name: 'rattle-community', url: 'https://github.com/rattle-community' },
   },
   {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      {
-        '@type': 'Question',
-        name: 'Is Rattle faster than Rust?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'It depends on what you measure. Rattle achieves ~5–7× faster debug builds and 2–5 ms incremental edits by compiling generics once with runtime witness tables and patching binaries in place. At runtime, Rattle can beat Rust on bounds-heavy loops where compile-time proofs delete safety checks LLVM keeps (and on whole-file zlib decompression at ~1.5× libdeflate), while Rust and LLVM still win when both compilers perform identical work — though co-creator Sujay Jayakar notes formalization’s biggest speed win is letting LLMs autonomously hillclimb on novel algorithms under a trustworthy spec.',
-        },
-      },
       {
         '@type': 'Question',
         name: 'Is Rattle itself dependently typed?',
@@ -50,14 +42,6 @@ const jsonLd = [
         acceptedAnswer: {
           '@type': 'Answer',
           text: 'Co-creator Sujay Jayakar explained that Rattle was designed to be formalized from the very beginning with a verified compiler, with an intentionally conservative surface language suited for writing and verifying other languages’ compiler backends and runtimes.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'Why build AnTT instead of using Lean 4?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'AnTT was built for fast, parallel proof checking across CPU cores and predictable agent ergonomics — favoring explicit annotations over brittle implicit inference so AI agents can generate large proof suites reliably. Lean 4 still wins today on ecosystem maturity and independent proof checkers. Under the hood, AnTT uses Cartesian cubical type theory with stateless bidirectional tactics, parallel per-declaration caching, Gratzer-style controlled unfolding (as in cooltt), and native function extensionality and univalence.',
         },
       },
       {
@@ -130,24 +114,28 @@ const jsonLd = [
 ---
 
 <BaseLayout
-  title="Rattle vs. Rust, Verus, Lean 4 & Bend: Benchmarks & FAQ"
-  description="Rattle vs. Rust explained: compile speed, proof-elided bounds checks vs. LLVM, AnTT vs. Verus, Lean 4, and Bend, plus creator FAQ."
+  title="Rattle Comparison Hub: Rust, Lean 4, Verus, Blood & FAQ"
+  description="Master comparison of Anthropic’s Rattle vs. Rust, Verus, Kani, Lean 4, Bend, Blood, and CompCert — plus creator Q&A and live simulator."
   ogType="article"
-  updatedDate="2026-12-25"
+  updatedDate="2026-12-30"
   jsonLd={jsonLd}
 >
   <section class="section section-first page-header">
     <div class="container">
       <div class="man-line">
         <span>RATTLE(1) — COMPARE &amp; FAQ</span>
-        <span>VERIFICATION LANDSCAPE · UPDATED <time datetime="2026-12-25">2026-12-25</time></span>
+        <span>VERIFICATION LANDSCAPE · UPDATED <time datetime="2026-12-30">2026-12-30</time></span>
       </div>
-      <h1>Rattle vs. Rust, Verus, Lean 4 &amp; Bend</h1>
+      <h1>Rattle Comparison Hub &amp; Creator FAQ</h1>
       <p>
         “Can Rattle replace Rust?” and “Why build Rattle + AnTT instead of Rust + Verus or Lean 4?”
         are the top questions across X and Hacker News. Here is the engineering breakdown —
         separated from launch hype.
       </p>
+      <div class="btn-row">
+        <a href="/rattle-vs-rust/" class="btn btn-primary">Deep Dive: Rattle vs. Rust Benchmarks →</a>
+        <a href="/rattle-vs-lean/" class="btn btn-ghost">Deep Dive: Rattle &amp; AnTT vs. Lean 4 →</a>
+      </div>
     </div>
   </section>
 

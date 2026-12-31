@@ -1,0 +1,440 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Term from '../components/Term.astro';
+
+const pageUrl = new URL('/rattle-vs-rust/', Astro.site).href;
+const homeUrl = new URL('/', Astro.site).href;
+const compareUrl = new URL('/compare/', Astro.site).href;
+const ogUrl = new URL('/og.png', Astro.site).href;
+const updatedDate = '2026-12-30';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: homeUrl },
+      { '@type': 'ListItem', position: 2, name: 'Compare', item: compareUrl },
+      { '@type': 'ListItem', position: 3, name: 'Rattle vs. Rust', item: pageUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: 'Rattle vs. Rust: Benchmarks, Speed, Syntax & Verdict',
+    description:
+      'Rattle vs. Rust: zlib AVX-512 vs. LLVM/libdeflate benchmarks, compile speed, linear types & contracts, and whether to migrate from Rust.',
+    image: ogUrl,
+    url: pageUrl,
+    datePublished: updatedDate,
+    dateModified: updatedDate,
+    author: { '@type': 'Organization', name: 'rattle-community', url: 'https://github.com/rattle-community' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'How fast is Rattle compared to Rust?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'On warm whole-file raw DEFLATE decompression (AMD Zen 5), Rattle’s verified AVX-512 implementation reaches 1,880 MiB/s vs. 1,179 MiB/s for libdeflate and 990 MiB/s for Rust zlib-rs. On fresh 4 KiB inputs, Rattle drops to 0.21×–0.36× libdeflate due to per-call allocation and syscall overhead. In a 200M random-lookup microbenchmark, static bounds-check elimination ran 17% faster than safe Rust (127.3 ms vs. 148.8 ms). When both compilers perform identical work, Rust and LLVM still win.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Does Rattle compile faster than Rust?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'For unproved debug and incremental edits, yes: Rattle compiles generics once via witness tables and patches binaries in place, achieving 18×–33× faster builds than rustc on large generated Rust programs and sub-10 ms incremental edits in community tests. However, bootstrapping the Rattle compiler from source takes 4–6 hours on 12 cores / 32 GiB RAM, and proved Bazel builds of hello take ~11.3 s vs. 0.076 s for rustc -O.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Should you migrate from Rust to Rattle?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'No for production. Rattle is an unmaintained, unaudited x86-64 Linux research preview with known soundness holes and no Cargo/crates.io ecosystem. Keep Rust (or Rust + Verus / Kani for formal verification) for shipped software, and use Rattle as a research testbed for end-to-end verified compilation and AI-assisted proofs.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Can Rattle compile existing Rust code?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Partially, via .rs files or #![dialect(Rust)]. Community runs compiled 9,609 unmodified crates.io crates and verified 6,748 UB-free, but the Rust dialect only proves memory safety (not panic-freedom or functional correctness), disallows contracts and ghost code, and lacks proc macros, asm!, and union.',
+        },
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Rattle vs. Rust: Benchmarks, Speed, Syntax & Verdict"
+  description="Rattle vs. Rust: zlib AVX-512 vs. LLVM/libdeflate benchmarks, compile speed, linear types & contracts, and whether to migrate from Rust."
+  ogType="article"
+  updatedDate={updatedDate}
+  jsonLd={jsonLd}
+>
+  <section class="section section-first page-header">
+    <div class="container">
+      <div class="man-line">
+        <span>RATTLE(1) — RATTLE VS. RUST</span>
+        <span>BENCHMARKS · SYNTAX · MIGRATION · UPDATED <time datetime={updatedDate}>{updatedDate}</time></span>
+      </div>
+      <h1>Rattle vs. Rust: Benchmarks, Syntax &amp; Trade-offs</h1>
+      <p>
+        Anthropic’s Rattle looks like Rust on the surface, but trades Rust’s mature multi-platform
+        LLVM toolchain for <strong>machine-checked <Term id="mir">MIR</Term>-to-x86-64 proofs</strong>
+        and fast incremental builds. Here are the real benchmark numbers, syntax differences,
+        compile-time measurements, and an honest verdict on whether to migrate.
+      </p>
+      <div class="btn-row">
+        <a href="/compare/" class="btn btn-ghost">← All Comparisons Hub</a>
+        <a href="/rattle-vs-lean/" class="btn btn-ghost">Rattle vs. Lean 4 →</a>
+        <a href="/playground/" class="btn btn-primary">Try Rust vs. Rattle Live</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="benchmarks">
+    <div class="container">
+      <div class="man-line">
+        <h2 class="man-heading">RUNTIME BENCHMARKS: RATTLE VS. RUST &amp; LLVM</h2>
+        <span>OFFICIAL ZLIB · INDEPENDENT HYPERFINE · BOUNDS CHECKS</span>
+      </div>
+      <p class="section-lead">
+        “How fast is Rattle compared to Rust?” has two answers depending on whether you measure
+        <strong>in-process hot loops</strong> (where compile-time proofs delete bounds checks or
+        verify inline AVX-512) or <strong>end-to-end CLI / cold small-input runs</strong> (where
+        Rattle’s minimal runtime and per-call allocations show up).
+      </p>
+
+      <h3>1. Official raw DEFLATE decompression (AMD EPYC 9R45 Zen 5, warm process)</h3>
+      <p style="margin-bottom:0.9rem;">
+        Across 42 held-out public files (cut at 32 MiB) in
+        <a href="https://github.com/anthropics/rattle/blob/main/rattle/examples/zlib/benchmark/README.md" target="_blank" rel="noopener noreferrer"><code>rattle/examples/zlib/benchmark</code></a>,
+        Rattle’s three <code>#![total]</code> implementations share a ~500-line RFC 1950/1951 spec
+        and include six formally verified inline AVX-512 <code>asm fn</code> kernels:
+      </p>
+      <div class="table-wrap" style="margin-bottom:1.5rem;">
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Implementation</th>
+              <th>Language / Verification</th>
+              <th>Throughput (Warm, Zen 5)</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono-key">rattle-assembly</td>
+              <td><span class="tag tag-ok">[PROVED + AVX-512]</span></td>
+              <td><strong>1,880 MiB/s</strong> (1,799–1,980)</td>
+              <td>1.56× <code>libdeflate</code> decode; 2.10× Lvl 6 encode (warm)</td>
+            </tr>
+            <tr>
+              <td class="mono-key">rattle-faster</td>
+              <td><span class="tag tag-ok">[PROVED · PURE .RT]</span></td>
+              <td><strong>1,880 MiB/s</strong> (1,801–1,977)</td>
+              <td>Block-planned lookup tables; 1.51× <code>libdeflate</code> decode</td>
+            </tr>
+            <tr>
+              <td class="mono-key">libdeflate 1.26</td>
+              <td>C (<code>-O3 -march=native -flto</code> + PGO)</td>
+              <td>1,179 MiB/s</td>
+              <td>Fastest unverified C baseline; wins on fresh 4 KiB inputs</td>
+            </tr>
+            <tr>
+              <td class="mono-key">Intel ISA-L 2.32.1</td>
+              <td>C + hand-written ASM</td>
+              <td>1,071 MiB/s</td>
+              <td>Beats Rattle on fresh 32 KiB (0.38×) and 4 KiB (0.30×)</td>
+            </tr>
+            <tr>
+              <td class="mono-key">zlib-rs 0.6.8</td>
+              <td>Rust (<code>avx512</code>, <code>rustc 1.98</code>)</td>
+              <td>990 MiB/s</td>
+              <td>Production Rust; supports streaming APIs &amp; preset dicts</td>
+            </tr>
+            <tr>
+              <td class="mono-key">zlib-ng 2.3.3</td>
+              <td>C (SIMD)</td>
+              <td>972 MiB/s</td>
+              <td>Drop-in zlib replacement with full streaming support</td>
+            </tr>
+            <tr>
+              <td class="mono-key">miniz_oxide 0.9.1</td>
+              <td>Safe Rust</td>
+              <td>615 MiB/s</td>
+              <td>Pure safe Rust crate; cross-platform</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout" style="margin-bottom:1.75rem;">
+        <div class="callout-title">[CAVEAT] Why small-input runs flip in C &amp; Rust’s favor</div>
+        <p>
+          On <strong>fresh 4 KiB pieces</strong>, <code>rattle-assembly</code> drops to
+          <strong>0.21×</strong> (Lvl 6) and <strong>0.36×</strong> (decode) of <code>libdeflate</code>
+          because C libraries reuse codec state in huge pages while Rattle’s demo allocates fresh
+          state per call and lacks streaming APIs or preset dictionaries.
+        </p>
+      </div>
+
+      <h3>2. Independent <code>hyperfine</code> benchmarks (50 MB zlib, CLI startup &amp; bounds checks)</h3>
+      <p style="margin-bottom:0.9rem;">
+        In an independent Dec 21 test on a 12-vCPU Intel Xeon (AVX-512, <code>anthropics/rattle@3237c14</code>
+        vs. <code>rustc 1.100.1</code>, <code>hyperfine --warmup 3 --runs 10</code>) by
+        <a href="https://dev.to/rumendimov/rattle-vs-rust-i-spent-4h-43m-compiling-anthropics-new-ai-programming-language-7fd" target="_blank" rel="noopener noreferrer">Rumen Dimov</a>:
+      </p>
+      <div class="table-wrap" style="margin-bottom:1.5rem;">
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Benchmark &amp; Target</th>
+              <th>Wall Time</th>
+              <th>User CPU</th>
+              <th>System CPU / Throughput</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono-key">50 MB · Rust <code>libdeflate</code> (C FFI)</td>
+              <td><strong>35.8 ms</strong></td>
+              <td>10.6 ms</td>
+              <td>25.2 ms sys · 1,463.1 MB/s</td>
+            </tr>
+            <tr>
+              <td class="mono-key">50 MB · Rust <code>flate2</code> (<code>zlib-rs</code>)</td>
+              <td>68.5 ms</td>
+              <td>40.1 ms</td>
+              <td>28.3 ms sys · 765.3 MB/s</td>
+            </tr>
+            <tr>
+              <td class="mono-key">50 MB · Rattle <code>assembly</code> (AVX-512)</td>
+              <td>83.7 ms</td>
+              <td><strong>26.3 ms</strong> (−34% vs. <code>zlib-rs</code>)</td>
+              <td>57.3 ms sys · 626.4 MB/s</td>
+            </tr>
+            <tr>
+              <td class="mono-key">50 MB · Rattle <code>faster</code></td>
+              <td>84.6 ms</td>
+              <td><strong>27.1 ms</strong></td>
+              <td>57.4 ms sys · 619.4 MB/s</td>
+            </tr>
+            <tr>
+              <td class="mono-key">4 KB × 100 CLI spawns (Rattle vs. Rust)</td>
+              <td><strong>27.7 ms</strong> vs. 88.3–89.2 ms</td>
+              <td>~0.28 ms/spawn vs. ~0.88 ms/spawn</td>
+              <td>3.19× faster static musl ELF startup (not in-process decode)</td>
+            </tr>
+            <tr>
+              <td class="mono-key">200M random lookups (bounds check)</td>
+              <td><strong>127.3 ms</strong> vs. 148.8 ms</td>
+              <td>Static proof vs. runtime check</td>
+              <td><strong>17% faster</strong> when LLVM cannot hoist bounds check</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.9rem; margin-bottom:0;">
+        <strong>Other verified speed data points:</strong> Rattle’s verified ray tracer matches
+        vectorized C++ / Intel Embree 4.4 at <strong>0.9×–1.0×</strong> render time on million-shape
+        scenes (11.4M triangles), though BVH construction is <strong>4×–5× slower</strong>. In
+        community benchmarks, <code>pnp.fun/rattle-json</code> beat <code>serde_json</code> by
+        1.5–2.9× on typed structs, and <code>zerosize-dev/cap</code> beat <code>simdjson</code> DOM
+        on two standard fixtures using nine proved AVX-512 kernels.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="compile-speed">
+    <div class="container">
+      <div class="man-line">
+        <h2 class="man-heading">COMPILE SPEED &amp; BOOTSTRAP REALITY</h2>
+        <span>WITNESS TABLES · INCREMENTAL PATCHING · PROOF COST</span>
+      </div>
+      <p class="section-lead">
+        Rattle’s compile-time story is a sharp split between <strong>unproved incremental dev builds</strong>
+        (dramatically faster than <code>rustc</code>) and <strong>full proved builds / bootstrap</strong>
+        (orders of magnitude slower).
+      </p>
+      <div class="table-wrap">
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Metric</th>
+              <th>Rust (<code>rustc 1.100.1</code>)</th>
+              <th>Rattle (<code>anthropics/rattle@3237c14</code>)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono-key">Initial toolchain setup</td>
+              <td><strong>23.4 s</strong> (prebuilt <code>rustup</code>)</td>
+              <td><strong>3h 12m – 4h 43m</strong> observed (upstream README quotes 4–6 h on 12 cores / 32 GiB RAM; reproducible SHA-256)</td>
+            </tr>
+            <tr>
+              <td class="mono-key">Hello World (proved vs. <code>-O</code>)</td>
+              <td><strong>0.076 s</strong> (<code>rustc -O</code>)</td>
+              <td><strong>11.26 s</strong> (proved via Bazel; ~5 min first stdlib check)</td>
+            </tr>
+            <tr>
+              <td class="mono-key">Large unproved build (16.5k / 55k LOC)</td>
+              <td>2.28 s / 7.90 s</td>
+              <td><strong>0.125 s</strong> (18×) / <strong>0.24 s</strong> (33×) — community test by Adam Djellouli</td>
+            </tr>
+            <tr>
+              <td class="mono-key">Incremental edit-to-binary</td>
+              <td>463 ms</td>
+              <td><strong>~9 ms</strong> (in-place binary patching + <Term id="witness-tables">witness tables</Term>)</td>
+            </tr>
+            <tr>
+              <td class="mono-key">Human audit surface (<code>examples/zlib</code>)</td>
+              <td>Must review full implementation (~7.5k+ LOC)</td>
+              <td><strong>2,648 spec lines</strong> audited vs. 27,469 total lines (7,493 <code>.rt</code> + 19,976 <code>.antt</code>)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="syntax">
+    <div class="container">
+      <div class="man-line">
+        <h2 class="man-heading">SYNTAX &amp; SEMANTICS: OWNERSHIP VS. CONTRACTS</h2>
+        <span>LINEAR TYPES · VERIFIED UNSAFE · RUST DIALECT</span>
+      </div>
+      <p class="section-lead">
+        Rattle keeps Rust’s ownership and Polonius borrow checker because exclusive mutable borrows
+        give the verifier separation-logic guarantees for free — then layers AnTT contracts on top.
+      </p>
+
+      <div class="term-grid term-grid-2" style="margin-bottom:1.5rem;">
+        <div class="term-box">
+          <div class="term-bar"><span>Rust (rustc -O)</span><span>runtime check or silent wrap</span></div>
+          <pre><code>// Compiles with 0 warnings in release mode!
+// discount_bps = 12_000 wraps u32 to $42.9M
+pub fn apply_discount_cents(
+    price_cents: u32,
+    discount_bps: u32,
+) -&gt; u32 {'{'}
+    let off = ((price_cents as u64
+        * discount_bps as u64) / 10_000) as u32;
+    price_cents - off
+{'}'}</code></pre>
+        </div>
+
+        <div class="term-box">
+          <div class="term-bar"><span>Rattle (.rt)</span><span>compile-time proof obligation</span></div>
+          <pre><code>// Every caller MUST prove discount_bps ≤ 10000
+// No runtime branch; rejected at compile time if unproved
+#[total]
+pub fn apply_discount_cents(
+    price_cents: u32,
+    discount_bps: u32,
+) -&gt; u32
+    requires {'{'} discount_bps ≤ 10000 {'}'}
+{'{'}
+    let off = ((price_cents as u64
+        * discount_bps as u64) / 10_000) as u32;
+    price_cents - off
+{'}'}</code></pre>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin-bottom:1.5rem;">
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Rust</th>
+              <th>Rattle</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono-key">Value discipline</td>
+              <td>Affine (automatic <code>Drop</code>)</td>
+              <td><strong>Linear by default</strong>; opt in with <code>#[derive(Drop)]</code></td>
+            </tr>
+            <tr>
+              <td class="mono-key"><code>unsafe</code> blocks</td>
+              <td>Trusted escape hatch (human <code>// SAFETY:</code> comments)</td>
+              <td><strong>Lifted into MIR proof obligations</strong> (e.g., <code>Vec::at</code> proves pointer offset in bounds)</td>
+            </tr>
+            <tr>
+              <td class="mono-key">Overflow &amp; indexing</td>
+              <td>Panics in debug, wraps in release; runtime bounds check</td>
+              <td>Compile-time proof obligation on <code>+ - * / % &lt;&lt; &gt;&gt; a[i]</code>; opt into wrapping via <code>wrapping_add</code></td>
+            </tr>
+            <tr>
+              <td class="mono-key">Floating-point NaN</td>
+              <td>Standard IEEE-754 propagation</td>
+              <td>Must prove no NaN unless using <code>std::num::MaybeNan&lt;f64&gt;</code></td>
+            </tr>
+            <tr>
+              <td class="mono-key">Concurrency</td>
+              <td><code>Mutex::lock()</code> returns <code>Result</code> (poisoning)</td>
+              <td><code>Mutex&lt;T, Leveled&gt;</code> proves deadlock freedom in <code>#[total]</code> code</td>
+            </tr>
+            <tr>
+              <td class="mono-key">Rust compatibility</td>
+              <td>Full Cargo, crates.io, proc macros, <code>asm!</code>, <code>union</code></td>
+              <td><code>#![dialect(Rust)]</code> / <code>.rs</code> proves memory safety only; no contracts, proc macros, or crates.io</td>
+            </tr>
+            <tr>
+              <td class="mono-key">Platform support</td>
+              <td>7 Tier-1 targets (Linux, macOS ARM64, Windows x86-64/ARM64)</td>
+              <td><strong>x86-64 Linux with AVX2 only</strong> (no glibc, no macOS/Windows/ARM64 upstream)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="migrate">
+    <div class="container">
+      <div class="man-line">
+        <h2 class="man-heading">SHOULD YOU MIGRATE FROM RUST?</h2>
+        <span>VERDICT &amp; DECISION TRIGGERS</span>
+      </div>
+      <div class="rule-grid rule-grid-2">
+        <div class="rule-cell">
+          <span class="tag tag-ok">[STAY ON RUST TODAY]</span>
+          <h3 style="margin-top:0.4rem;">Production, cross-platform &amp; team software</h3>
+          <p style="margin:0;">
+            Do <strong>not</strong> migrate production workloads to Rattle. Upstream marks it an
+            unmaintained, unaudited research preview with an unverified frontend (~40 audit bugs),
+            no macOS/Windows/ARM64 target, no Cargo ecosystem, and stack-overflow aborts that
+            vacuously satisfy contracts. If you need formal verification for Rust today, use
+            <strong>Rust + Verus</strong> (deductive SMT proofs) or <strong>Kani</strong>
+            (bounded CBMC model checking).
+          </p>
+        </div>
+        <div class="rule-cell">
+          <span class="tag tag-warn">[TRY RATTLE IF...]</span>
+          <h3 style="margin-top:0.4rem;">Research, verified kernels &amp; AI proof loops</h3>
+          <p style="margin:0;">
+            Experiment with Rattle on x86-64 Linux if you are studying verified compilation down to
+            machine bytes, zero-bounds-check SIMD/parser kernels, or LLM-in-the-loop specification
+            workflows. Watch for Anthropic’s 2027 roadmap (official ARM64/Wasm targets, verified
+            frontend, audited AnTT kernel) before reconsidering production use.
+          </p>
+        </div>
+      </div>
+      <div class="btn-row" style="margin-top:1.25rem;">
+        <a href="/rattle-vs-lean/" class="btn btn-ghost">Compare Rattle vs. Lean 4 &amp; Verus →</a>
+        <a href="/tutorial/" class="btn btn-primary">Learn Rattle in 15 Minutes →</a>
+        <a href="/install-mac-windows/" class="btn btn-ghost">Install on Mac / Windows / Linux →</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

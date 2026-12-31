@@ -19,13 +19,13 @@ const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'TechArticle',
-    headline: 'Install Rattle: Linux, WSL 2, macOS & Host Readiness Checker',
+    headline: 'Install Rattle on Linux: Bootstrap & Host Readiness Checker',
     description:
-      'Check if your machine can build Anthropic’s Rattle compiler (x86-64 Linux, AVX2, 32 GiB RAM), compare Mac/WSL 2/Modal options, and run the bootstrap.',
+      'Check if your machine can build Anthropic’s Rattle compiler (x86-64 Linux, AVX2, 32 GiB RAM), verify prerequisites, and run the source bootstrap.',
     image: ogUrl,
     url: pageUrl,
     datePublished: '2026-12-20',
-    dateModified: '2026-12-25',
+    dateModified: '2026-12-30',
     author: { '@type': 'Organization', name: 'rattle-community', url: 'https://github.com/rattle-community' },
   },
   {
@@ -34,26 +34,10 @@ const jsonLd = [
     mainEntity: [
       {
         '@type': 'Question',
-        name: 'Can I install Rattle natively on macOS or Apple Silicon?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'No. Only x86-64 Linux with AVX2 is supported today. Use a temporary cloud Linux VM (such as Modal) for full builds, or build antt/ alone on Apple Silicon to experiment with the proof checker.',
-        },
-      },
-      {
-        '@type': 'Question',
         name: 'How much RAM and time does bootstrapping Rattle take?',
         acceptedAnswer: {
           '@type': 'Answer',
           text: 'Plan for 32 GiB RAM and 4–6 hours on 12 cores. After bootstrapping, normal builds run comfortably on 16 GiB RAM and take ~5 minutes for the first stdlib check.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'Can I install Rattle on Windows with WSL 2?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Yes, on an x86-64 Windows host with AVX2 exposed to WSL 2 and enough RAM configured in .wslconfig.',
         },
       },
       {
@@ -70,17 +54,17 @@ const jsonLd = [
 ---
 
 <BaseLayout
-  title="Install Rattle: Linux, WSL 2, macOS & Host Readiness Checker"
-  description="Check if your machine can build Anthropic’s Rattle compiler (x86-64 Linux, AVX2, 32 GiB RAM), compare Mac/WSL 2/Modal options, and run the bootstrap."
+  title="Install Rattle on Linux: Bootstrap & Host Readiness Checker"
+  description="Check if your machine can build Anthropic’s Rattle compiler (x86-64 Linux, AVX2, 32 GiB RAM), verify prerequisites, and run the source bootstrap."
   ogType="article"
-  updatedDate="2026-12-25"
+  updatedDate="2026-12-30"
   jsonLd={jsonLd}
 >
   <section class="section section-first page-header">
     <div class="container">
       <div class="man-line">
         <span>RATTLE(1) — INSTALL &amp; HOST CHECKER</span>
-        <span>X86-64 LINUX / AVX2 · UPDATED <time datetime="2026-12-25">2026-12-25</time></span>
+        <span>X86-64 LINUX / AVX2 · UPDATED <time datetime="2026-12-30">2026-12-30</time></span>
       </div>
       <h1>Install Rattle &amp; check host requirements</h1>
       <p>
@@ -89,6 +73,10 @@ const jsonLd = [
         your machine can run the 4–6 hour source bootstrap, or pick the fastest workaround for
         macOS, WSL 2, or cloud VMs.
       </p>
+      <div class="btn-row">
+        <a href="/install-mac-windows/" class="btn btn-primary">macOS, Windows WSL 2 &amp; Non-AVX2 Guide →</a>
+        <a href="/github/" class="btn btn-ghost">Official Repo &amp; License Status →</a>
+      </div>
     </div>
   </section>
 

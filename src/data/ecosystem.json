@@ -810,6 +810,7 @@
     "author": "YQ (@yq_acc)",
     "date": "2026-12-19",
     "tag": "zkVM Port",
+    "status": "unproved",
     "description": "Early port of Ethereum’s leanVM from Rust (which used 550+ lines of unsafe) into Rattle to explore memory-safe zkVM execution."
   },
   {
@@ -939,6 +940,7 @@
     "author": "grandimam (Show HN)",
     "date": "2026-12-18",
     "tag": "Framework",
+    "status": "unproved",
     "description": "Early experimental web framework built on top of Rattle, shared on Show HN on Dec 18."
   },
   {
@@ -948,6 +950,7 @@
     "author": "Ben Driscoll",
     "date": "Prior Work",
     "tag": "Research",
+    "status": "tooling",
     "description": "Stanford PhD research project cited by Sujay Jayakar as a major design influence on Rattle’s architecture."
   },
   {
