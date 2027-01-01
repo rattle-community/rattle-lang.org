@@ -5,7 +5,7 @@ import repoStatus from '../data/repo-status.json';
 const pageUrl = new URL('/github/', Astro.site).href;
 const homeUrl = new URL('/', Astro.site).href;
 const ogUrl = new URL('/og.png', Astro.site).href;
-const updatedDate = '2026-12-30';
+const updatedDate = '2026-12-31';
 
 const starsFormatted = repoStatus.stars.toLocaleString('en-US');
 const forksFormatted = repoStatus.forks.toLocaleString('en-US');
@@ -28,7 +28,7 @@ const jsonLd = [
       'Official anthropics/rattle GitHub repo status, Apache-2.0 vs. MITNC-1.0 license facts, viral PR #27 context, and active community forks.',
     image: ogUrl,
     url: pageUrl,
-    datePublished: updatedDate,
+    datePublished: '2026-12-30',
     dateModified: updatedDate,
     author: { '@type': 'Organization', name: 'rattle-community', url: 'https://github.com/rattle-community' },
   },
