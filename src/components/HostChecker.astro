@@ -84,9 +84,15 @@
   const copyBtn = document.getElementById('hc-copy');
 
   function appendFormattedText(parent: HTMLElement, text: string) {
-    const parts = text.split(/(`[^`]+`)/g);
+    const parts = text.split(/(\[[^\]]+\]\(\/[^)]+\)|`[^`]+`)/g);
     parts.forEach((part) => {
-      if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {
+      const linkMatch = part.match(/^\[([^\]]+)\]\((\/[^)]+)\)$/);
+      if (linkMatch) {
+        const a = document.createElement('a');
+        a.href = linkMatch[2];
+        a.textContent = linkMatch[1];
+        parent.appendChild(a);
+      } else if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {
         const code = document.createElement('code');
         code.textContent = part.slice(1, -1);
         parent.appendChild(code);
@@ -160,6 +166,11 @@
       notes.push('Rattle’s research preview only targets x86-64 Linux with AVX2 (no macOS/ARM64 backend yet).');
       notes.push('Co-creator Sujay Jayakar recommends Modal (or a temporary 12+ core / 32 GiB x86-64 Linux VM) for one-off runs.');
       notes.push('To study proofs locally on your Mac, switch “Target workflow” above to “Build AnTT proof checker only”.');
+      if (os === 'mac-arm') {
+        notes.push(
+          'Just want to run a `.rt` program on Apple Silicon? See [Option 3 in the macOS guide](/install-mac-windows/#macos) for the unofficial community `parasxos/rattle-arm64` port (Mac binaries are not covered by upstream’s Linux x86-64 executable proofs).',
+        );
+      }
       cmds = [
         '# On a remote x86-64 Linux VM (12+ cores, 32 GiB RAM, AVX2):',
         'uname -m && lscpu | grep -i avx2',

@@ -25,7 +25,7 @@ const jsonLd = [
     image: ogUrl,
     url: pageUrl,
     datePublished: '2026-12-20',
-    dateModified: '2026-12-30',
+    dateModified: '2026-12-31',
     author: { '@type': 'Organization', name: 'rattle-community', url: 'https://github.com/rattle-community' },
   },
   {
@@ -57,14 +57,14 @@ const jsonLd = [
   title="Install Rattle on Linux: Bootstrap & Host Readiness Checker"
   description="Check if your machine can build Anthropic’s Rattle compiler (x86-64 Linux, AVX2, 32 GiB RAM), verify prerequisites, and run the source bootstrap."
   ogType="article"
-  updatedDate="2026-12-30"
+  updatedDate="2026-12-31"
   jsonLd={jsonLd}
 >
   <section class="section section-first page-header">
     <div class="container">
       <div class="man-line">
         <span>RATTLE(1) — INSTALL &amp; HOST CHECKER</span>
-        <span>X86-64 LINUX / AVX2 · UPDATED <time datetime="2026-12-30">2026-12-30</time></span>
+        <span>X86-64 LINUX / AVX2 · UPDATED <time datetime="2026-12-31">2026-12-31</time></span>
       </div>
       <h1>Install Rattle &amp; check host requirements</h1>
       <p>
@@ -171,11 +171,14 @@ const jsonLd = [
 
         <div class="rule-cell">
           <span class="tag tag-warn">[MACOS / APPLE SILICON]</span>
-          <h3 style="margin-top:0.4rem;">Cloud VM for Rattle, or local AnTT only</h3>
+          <h3 style="margin-top:0.4rem;">Cloud VM for Rattle, local AnTT, or community port</h3>
           <p style="margin-bottom:0.65rem;">
-            No native macOS or ARM64 backend exists yet. You can still build <code>antt/</code>
-            (Rust) locally on Apple Silicon to inspect proofs, or read our
-            <a href="/walkthroughs/">4 annotated walkthroughs</a> without installing anything.
+            No native macOS or ARM64 backend exists upstream yet. Use a Linux VM for full verified
+            builds, build <code>antt/</code> (Rust) locally to inspect proofs, or see
+            <a href="/install-mac-windows/#macos">Option 3 in the macOS guide</a> to run
+            <code>.rt</code> programs on Apple Silicon via the unofficial community
+            <code>parasxos/rattle-arm64</code> port (Mac binaries are not covered by upstream Linux
+            executable proofs).
           </p>
         </div>
 
@@ -283,9 +286,13 @@ bazel --ignore_all_rc_files test --override_module=rattle="$RATTLE_ROOT/rattle" 
         <div class="rule-cell">
           <h3>Can I install Rattle natively on macOS or Apple Silicon?</h3>
           <p style="margin:0;">
-            <strong>No.</strong> Only x86-64 Linux with AVX2 is supported today. Use a temporary
-            cloud Linux VM (such as Modal) for full builds, or build <code>antt/</code> alone on
-            Apple Silicon to experiment with the proof checker.
+            <strong>No (not upstream).</strong> Only x86-64 Linux with AVX2 is supported
+            officially. Use a temporary cloud Linux VM (such as Modal) for full verified builds, or
+            build <code>antt/</code> alone on Apple Silicon to check proofs. If you just want to run
+            <code>.rt</code> programs locally on Apple Silicon, see
+            <a href="/install-mac-windows/#macos">Option 3 in the macOS guide</a> for the unofficial
+            community <code>parasxos/rattle-arm64</code> port (Mac binaries are not covered by
+            upstream Linux executable proofs).
           </p>
         </div>
         <div class="rule-cell">
