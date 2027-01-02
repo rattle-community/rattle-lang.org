@@ -54,6 +54,56 @@
     "description": "Prior research post documenting large-scale LLM-driven formal verification experiments, providing context for Rattle’s AI-first verification thesis."
   },
   {
+    "title": "Bndrwe/bob",
+    "url": "https://github.com/Bndrwe/bob",
+    "category": "tools",
+    "author": "Andrew (@bndrw88)",
+    "date": "2027-01-01",
+    "tag": "3D Engine",
+    "status": "has-proofs",
+    "description": "Viral 1.30 MB zero-dependency scripted 3D modeling, lighting, and CPU path-tracing engine for AI agents written in Rattle (5,760+ GitHub stars). Jan 1 v2.0 added fluid, cloth, soft-body, joint, sculpting, tree, and morph simulation plus 48–65% fewer agent tokens; author reports up to 576× faster (245× avg) than Blender and 2.0× avg vs. Sculta on a 31-part set (preliminary, unverified benchmarks). Proves kernel/ (closed-solid & GLB container contracts), heap/ allocator, and whole-program safety on bob-linux-x86_64 (//:bob_proved); default //:bob skips proofs, unaudited."
+  },
+  {
+    "title": "conol-tony/ratos",
+    "url": "https://github.com/conol-tony/ratos",
+    "category": "tools",
+    "author": "Tony Huang (@greatony)",
+    "date": "2027-01-01",
+    "tag": "Desktop OS",
+    "status": "has-proofs",
+    "description": "GPL-3.0 x86-64 UEFI desktop operating system written from scratch in Rattle (1–64 logical CPUs, IPv4/IPv6, versioned RatFS, 9 GUI apps, experimental Vulkan driver on Intel UHD/QEMU, and a Linux subsystem that compiles and runs Rattle binaries). make prove checks Rattle contracts on the policy crate, while kernel, drivers, compositor, and apps are tested in QEMU/KVM rather than proved; research preview, unaudited."
+  },
+  {
+    "title": "ChrisPachulski/rattle-url",
+    "url": "https://github.com/ChrisPachulski/rattle-url",
+    "category": "tools",
+    "author": "Chris Pachulski (@WolfOfTinStreet)",
+    "date": "2027-01-01",
+    "tag": "URL Parser",
+    "status": "has-proofs",
+    "description": "Zero-dependency MIT/Unicode-3.0 WHATWG URL library for Rattle and Rust (url 2.5.9 API, UTS #46 IDNA, Unix/Windows file paths) passing all 4,238 web-platform-tests (vs. url 2.5.9’s 3,380). core/ is proved #[total] with 0 axioms (terminates, never panics, preserves ASCII/offset invariants, percent-encoding & form round-trips) and src/ proves memory safety; WHATWG/IDNA spec conformance and Windows execution are tested, not proved."
+  },
+  {
+    "title": "Muhammad-B-Sayed/rattle-lzfse-decoder",
+    "url": "https://github.com/Muhammad-B-Sayed/rattle-lzfse-decoder",
+    "category": "tools",
+    "author": "Muhammad B. Sayed (Community)",
+    "date": "2027-01-01",
+    "tag": "Compression",
+    "status": "has-proofs",
+    "description": "BSD-3-Clause formally verified Apple LZFSE decoder in Rattle for x86-64 Linux: scalar, AVX2, and AVX-512 implementations share one mathematical decoding spec proving output bytes on success and first error + byte position on failure. Author-reported benchmarks average 2.200 GB/s (AVX-512, Ryzen 9 8945HS; +10.6% vs. Crush, +74.8% vs. Apple C); separate native Rust macOS port (3.158 GB/s on M3) is tested on 5,142 cases, not proved. Preliminary; unaudited."
+  },
+  {
+    "title": "mikamika06/rattle-browser",
+    "url": "https://github.com/mikamika06/rattle-browser",
+    "category": "tools",
+    "author": "mikamika06 (Community)",
+    "date": "2027-01-01",
+    "tag": "Browser Wasm",
+    "status": "unproved",
+    "description": "Apache-2.0 zero-server in-browser Rattle compiler and runner (rattle.wasm 7.6 MB frontend + rattle-wasm.wasm 0.6 MB backend + stdlib MIR 8.6 MB; 5.1 MB brotli) compiled via mikamika06/rattle-wasm. Accepts Rattle contracts syntactically but skips optimizer, prover, and AnTT — no proofs are checked."
+  },
+  {
     "title": "alt-research/eth-cl-rattle",
     "url": "https://github.com/alt-research/eth-cl-rattle",
     "category": "tools",
@@ -854,16 +904,6 @@
     "description": "Solana sBPF (v0 & v3) interpreter, verifier, Fang JIT, ML-DSA-44 verifier, and proved on-chain programs in Rattle & AnTT (starred and praised by co-creator Sujay Jayakar; paper at rattlesnake.codes). Proves sBPF execution (0 diffs vs. Agave 4.5.1), Fang’s machine-code checker (replayed 44,018,916 signed Nasdaq-day swaps in 40.1 s / ~1.10M swaps/s on one gaming PC — 4.3× vs. Agave with GPU sigverify, 3.1× CPU-only), FIPS 204 ML-DSA-44 verification (0 axioms), and Dec 29–30 whole-ELF proofs via svm-antt for 62,184-byte swap.so (177–212 CU own code vs. PumpSwap’s 47K–48K CU, 226×–266× lighter) and 85,632-byte den.so (74 proof files, 1,754 declarations, 0 axioms, 151/151 planted mistakes rejected, double-checked with antt-core). Research project; unaudited."
   },
   {
-    "title": "Bndrwe/bob",
-    "url": "https://github.com/Bndrwe/bob",
-    "category": "tools",
-    "author": "Andrew (@bndrw88)",
-    "date": "2026-12-19",
-    "tag": "3D Engine",
-    "status": "unproved",
-    "description": "Viral 1.35 MB scripted 3D modeling and path-traced rendering engine for coding agents written in Rattle (513K+ views on X). Author reports 189× faster builds than Blender and 1.8× faster than Sculta (preliminary, unverified benchmarks)."
-  },
-  {
     "title": "jiayaoqijia/leanVM-rattle",
     "url": "https://github.com/jiayaoqijia/leanVM-rattle",
     "category": "tools",
@@ -1012,6 +1052,15 @@
     "tag": "Research",
     "status": "tooling",
     "description": "Stanford PhD research project cited by Sujay Jayakar as a major design influence on Rattle’s architecture."
+  },
+  {
+    "title": "thisismydesign/rattle-blood-rust",
+    "url": "https://github.com/thisismydesign/rattle-blood-rust",
+    "category": "audits",
+    "author": "Csaba (@csapagyi)",
+    "date": "2027-01-01",
+    "tag": "3-Lang Benchmark",
+    "description": "Reproducible benchmark and feature comparison of Rust 1.100.0, Blood 0.0.28, and Rattle (3237c14) on AMD Ryzen 9 9900X (Ubuntu 26.04) with GitHub Actions CI. Covers web server RPS (194k vs. 197k Blood / 170k Rust single-product GET), 200 MB log summarization (83 ms vs. 78 ms Blood / 167 ms Rust), and 500K-row CSV sorting (174 ms vs. 327 ms Blood / 374 ms Rust); Rattle benchmarks run without proofs unless explicitly noted."
   },
   {
     "title": "Checking Kraken (AWS Doppio’s CPU Model) Against Anthropic’s Rattle",

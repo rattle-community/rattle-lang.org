@@ -2,12 +2,12 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 const PAGE_LASTMOD = {
-  '/': '2026-12-31',
+  '/': '2027-01-01',
   '/agent-skills/': '2026-12-20',
   '/cheatsheet/': '2026-12-30',
   '/compare/': '2026-12-30',
-  '/ecosystem/': '2026-12-31',
-  '/github/': '2026-12-31',
+  '/ecosystem/': '2027-01-01',
+  '/github/': '2027-01-01',
   '/glossary/': '2026-12-20',
   '/guide/': '2026-12-20',
   '/install/': '2026-12-31',

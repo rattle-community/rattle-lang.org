@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Term from '../components/Term.astro';
 import repoStatus from '../data/repo-status.json';
 
-const updatedDate = '2026-12-31';
+const updatedDate = '2027-01-01';
 
 const sections = [
   {
@@ -367,60 +367,60 @@ const jsonLd = [
     <div class="container">
       <div class="man-line">
         <h2 class="man-heading">LATEST FROM THE ECOSYSTEM</h2>
-        <span><time datetime={updatedDate}>DEC 31, 2026</time> · <a href="/ecosystem/">VIEW FULL INDEX →</a></span>
+        <span><time datetime={updatedDate}>JAN 1, 2027</time> · <a href="/ecosystem/">VIEW FULL INDEX →</a></span>
       </div>
       <div class="rule-grid rule-grid-3">
-        <a href="/ecosystem/?category=tools#alt-research-eth-cl-rattle" class="rule-cell rule-cell-link">
-          <span class="tag tag-ok">[ETHEREUM CONSENSUS]</span>
-          <h3 style="margin-top:0.45rem;">alt-research/eth-cl-rattle</h3>
+        <a href="/ecosystem/?category=tools#bndrwe-bob" class="rule-cell rule-cell-link">
+          <span class="tag tag-ok">[3D ENGINE · V2.0]</span>
+          <h3 style="margin-top:0.45rem;">Bndrwe/bob v2.0</h3>
           <p style="font-size:0.9rem; margin:0;">
-            Zero-dep Ethereum consensus client (Phase 0 to Heze + draft Izar) proved UB-free and
-            panic-free across all 36 crates; passes 97,952 official tests alongside <code>eth-rattle</code>.
+            5,760+ stars, fluid/cloth/soft-body/sculpt simulation, and 48–65% fewer agent tokens —
+            now with a proved <code>//:bob_proved</code> Linux binary covering <code>kernel/</code> &amp; <code>heap/</code>.
           </p>
           <span class="cell-meta">IN /ECOSYSTEM →</span>
         </a>
-        <a href="/ecosystem/?category=tools#yuki-uchida-quiqed" class="rule-cell rule-cell-link">
-          <span class="tag tag-ok">[QUIC · RATTLE + BLOOD]</span>
-          <h3 style="margin-top:0.45rem;">yuki-uchida/quiqed</h3>
+        <a href="/ecosystem/?category=tools#conol-tony-ratos" class="rule-cell rule-cell-link">
+          <span class="tag tag-ok">[DESKTOP OS]</span>
+          <h3 style="margin-top:0.45rem;">conol-tony/ratos</h3>
           <p style="font-size:0.9rem; margin:0;">
-            Sans-I/O Multipath QUIC + TLS 1.3 written in both Rattle and Blood so each cross-checks
-            the other (22 cert-chain diffs found across 200K+ chains), with proved parsers &amp; models.
+            x86-64 UEFI desktop OS written in Rattle with experimental Vulkan, 9 GUI apps, a Linux
+            subsystem compiling Rattle, and a proved policy crate.
           </p>
           <span class="cell-meta">IN /ECOSYSTEM →</span>
         </a>
-        <a href="/ecosystem/?category=tools#rattlesolana-rattleglow" class="rule-cell rule-cell-link">
-          <span class="tag tag-ok">[QUANTUMGLOW · ANTT]</span>
-          <h3 style="margin-top:0.45rem;">RattleSolana/rattleglow</h3>
+        <a href="/ecosystem/?category=tools#chrispachulski-rattle-url" class="rule-cell rule-cell-link">
+          <span class="tag tag-ok">[WHATWG URL]</span>
+          <h3 style="margin-top:0.45rem;">ChrisPachulski/rattle-url</h3>
           <p style="font-size:0.9rem; margin:0;">
-            Post-quantum Quantumglow consensus prototype with 0-axiom AnTT safety/liveness proofs
-            and a Rattle-proved Votor core &amp; panic-free Ax verifier cross-tested against Rust.
+            Zero-dep WHATWG URL library (<code>url</code> 2.5.9 API) with a 0-axiom
+            <code>#[total]</code> core passing all 4,238 web-platform-tests.
           </p>
           <span class="cell-meta">IN /ECOSYSTEM →</span>
         </a>
-        <a href="/ecosystem/?category=tools#duckki-rattle-lean" class="rule-cell rule-cell-link">
-          <span class="tag tag-ok">[LEAN 4 SEMANTICS]</span>
-          <h3 style="margin-top:0.45rem;">duckki/rattle-lean</h3>
+        <a href="/ecosystem/?category=tools#muhammad-b-sayed-rattle-lzfse-decoder" class="rule-cell rule-cell-link">
+          <span class="tag tag-ok">[AVX-512 LZFSE]</span>
+          <h3 style="margin-top:0.45rem;">rattle-lzfse-decoder</h3>
           <p style="font-size:0.9rem; margin:0;">
-            Lean 4 formalization of Rattle’s IL, execution semantics, and safety judgment, plus
-            Rust MIR projection across 7,027 bodies (6,990 <code>pass</code> kernel replays).
+            Formally verified scalar, AVX2 &amp; AVX-512 Apple LZFSE decoder sharing one decoding
+            spec; averages 2.200 GB/s on Ryzen 9 8945HS (+74.8% vs. Apple C).
           </p>
           <span class="cell-meta">IN /ECOSYSTEM →</span>
         </a>
-        <a href="/ecosystem/?category=tools#avalon-network-verifconf" class="rule-cell rule-cell-link">
-          <span class="tag tag-ok">[PROVED SECURITY CLI]</span>
-          <h3 style="margin-top:0.45rem;">AVALON-NETWORK/verifconf</h3>
+        <a href="/ecosystem/?category=tools#mikamika06-rattle-browser" class="rule-cell rule-cell-link">
+          <span class="tag tag-warn">[BROWSER WASM]</span>
+          <h3 style="margin-top:0.45rem;">mikamika06/rattle-browser</h3>
           <p style="font-size:0.9rem; margin:0;">
-            300 KB static Linux CLI auditing <code>sshd_config</code> &amp; <code>sudoers</code>
-            (28 rules) with a <code>#![total]</code> Rattle analysis core tested against real daemons.
+            Zero-server in-browser Rattle compiler &amp; runner (5.1 MB brotli Wasm) via
+            <code>rattle-wasm</code>; accepts contracts syntactically without checking proofs.
           </p>
           <span class="cell-meta">IN /ECOSYSTEM →</span>
         </a>
-        <a href="/ecosystem/?category=audits#checking-kraken-aws-doppio-s-cpu-model-against-anthropic-s-rattle" class="rule-cell rule-cell-link">
-          <span class="tag tag-err">[CPU MODEL AUDIT]</span>
-          <h3 style="margin-top:0.45rem;">AWS Doppio vs. Rattle x86</h3>
+        <a href="/ecosystem/?category=audits#thisismydesign-rattle-blood-rust" class="rule-cell rule-cell-link">
+          <span class="tag tag-err">[3-LANG BENCHMARK]</span>
+          <h3 style="margin-top:0.45rem;">Rattle vs. Blood vs. Rust</h3>
           <p style="font-size:0.9rem; margin:0;">
-            Independent Lean + EC2 cross-check of AWS Doppio’s Kraken CPU model against Rattle’s
-            <code>x86-model</code>: 62,626/62,626 decoder agreement and 102/171 forms proved in Lean.
+            Reproducible Ryzen 9 9900X web server, 200 MB log, and 500K-row CSV benchmarks run in
+            GitHub Actions CI (Rattle measured unproved unless noted).
           </p>
           <span class="cell-meta">IN /ECOSYSTEM →</span>
         </a>
